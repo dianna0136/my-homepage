@@ -387,13 +387,29 @@
     .cr-overlay {
       position: fixed; inset: 0; z-index: 9000; display: none;
       align-items: center; justify-content: center; padding: 18px;
-      background: rgba(226,232,238,.9);
-      -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.34) 0%, rgba(255,255,255,0) 24%),
+        radial-gradient(120% 100% at 50% -10%, rgba(255,250,253,.22) 0%, rgba(255,246,250,.07) 46%, rgba(219,228,238,.11) 100%),
+        rgba(255,250,252,.10);
+      -webkit-backdrop-filter: blur(20px) saturate(108%) brightness(1.06) contrast(.92);
+      backdrop-filter: blur(20px) saturate(108%) brightness(1.06) contrast(.92);
+    }
+    .cr-overlay::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(126% 92% at 50% 50%, rgba(255,255,255,0) 46%, rgba(198,152,175,.13) 100%);
+    }
+    .cr-overlay::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .08;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>");
+      background-size: 140px 140px;
+    }
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .cr-overlay { background: rgba(250,246,248,.96); }
     }
     .cr-overlay.open { display: flex; }
 
     .cr-win {
-      position: relative;
+      position: relative; z-index: 1;
       width: min(660px, 100%); max-width: 100%; min-width: 0;
       height: min(86vh, 800px); max-height: 90vh;
       display: flex; flex-direction: column;
@@ -555,6 +571,38 @@
       border-radius: 2px; border: 1px solid #e8b9cc;
     }
 
+    /* V3.9.0 回答里的链接 */
+    .cr-log .bubble a {
+      color: #c2406b; text-decoration: underline; text-underline-offset: 2px;
+      word-break: break-all;
+    }
+    .cr-log .bubble a:hover { color: #a8325c; background: #ffe9f1; }
+
+    /* V3.9.0 回答反馈 */
+    .cr-log .twin-msg.bot { flex-direction: column; align-items: flex-start; }
+    .cr-log .twin-fb {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+      margin: 5px 2px 0; font-size: 11px; color: #b07c90;
+    }
+    .cr-log .twin-fb button {
+      border: 1px solid #e8b9cc; background: #fff; border-radius: 2px;
+      padding: 1px 6px; font-size: 12px; line-height: 1.6; cursor: pointer;
+      filter: grayscale(.45); opacity: .8; transition: .12s ease;
+    }
+    .cr-log .twin-fb button:hover { filter: none; opacity: 1; border-color: #d4547f; background: #fff4f8; }
+    .cr-log .twin-fb button.on { filter: none; opacity: 1; border-color: #d4547f; background: #ffe1ec; }
+    .cr-log .twin-fb .fb-why { flex: 1 1 100%; display: flex; gap: 6px; }
+    .cr-log .twin-fb .fb-why input {
+      flex: 1; min-width: 0; font-family: inherit; font-size: 11.5px;
+      padding: 4px 8px; border: 1px solid #e8b9cc; border-radius: 2px;
+      background: #fff; color: #6b3a4a; outline: none;
+    }
+    .cr-log .twin-fb .fb-why input:focus { border-color: #d4547f; }
+    .cr-log .twin-fb .fb-why button { filter: none; opacity: 1; }
+    .cr-log .twin-fb .fb-done { color: #9a6b7d; }
+    .cr-log .twin-fb .fb-err { color: #b83a63; }
+    .cr-btn svg { width: 17px; height: 17px; display: block; margin: 0 auto; }
+
     /* 字体设置面板 */
     .cr-fontpanel {
       margin: 6px 4px 0; padding: 4px;
@@ -664,7 +712,7 @@
     @media (max-width: 640px) {
       .dm-shell { border-radius: 22px; }
       .dm-ava { width: 46px; height: 46px; }
-      .cr-overlay { padding: 10px; }
+      .cr-overlay { padding: 10px; -webkit-backdrop-filter: blur(10px) saturate(115%) brightness(1.04); backdrop-filter: blur(10px) saturate(115%) brightness(1.04); }
       .cr-win { width: 100%; height: 92vh; max-height: 92vh; }
       .cr-title { font-size: 17px; letter-spacing: 2px; }
       .cr-smile { width: 28px; height: 28px; }
@@ -2090,6 +2138,7 @@
         </svg>
         <span class="cr-title" data-zh="聊天室" data-en="Chatroom">聊天室</span>
         <span class="cr-btns">
+          <button type="button" class="cr-btn" id="crClear" aria-label="清空对话" title="清空对话">🗑</button>
           <button type="button" class="cr-btn" id="crMin" aria-label="最小化">–</button>
           <button type="button" class="cr-btn" id="crClose" aria-label="关闭">×</button>
         </span>
@@ -2102,12 +2151,7 @@
       </div></div>
       <div class="cr-screen">
         <div class="cr-screen-in">
-          <div class="cr-suggest" id="twinSuggest">
-            <button type="button" class="twin-chip cr-chip" data-ask-zh="你是谁？" data-ask-en="Who are you?">你是谁？</button>
-            <button type="button" class="twin-chip cr-chip" data-ask-zh="你在做什么项目？" data-ask-en="What projects are you working on?">你在做什么项目？</button>
-            <button type="button" class="twin-chip cr-chip" data-ask-zh="你怎么看团队合作？" data-ask-en="How do you think about teamwork?">你怎么看团队合作？</button>
-            <button type="button" class="twin-chip cr-chip" data-ask-zh="怎么联系你？" data-ask-en="How can I contact you?">怎么联系你？</button>
-          </div>
+          <div class="cr-suggest" id="twinSuggest"></div>
           <div class="cr-log" id="twinLog"></div>
         </div>
       </div>
@@ -2191,7 +2235,9 @@
                 <li><b data-zh="图片" data-en="Image">图片</b><span data-zh="上传一张照片，我会描述看到的内容（最大 8MB，自动压缩）。" data-en="Send a photo for me to describe (max 8MB, auto-compressed).">上传一张照片，我会描述看到的内容（最大 8MB，自动压缩）。</span></li>
                 <li><b>❤ / ⭐</b><span data-zh="丢个表情，我会回你一句固定的话。" data-en="Send a sticker; I reply with a fixed line.">丢个表情，我会回你一句固定的话。</span></li>
                 <li><b data-zh="输入框" data-en="Input">输入框</b><span data-zh="最多 300 字，回车或点 ▶ 发送。" data-en="Up to 300 characters. Press Enter or ▶ to send.">最多 300 字，回车或点 ▶ 发送。</span></li>
-                <li><b>Esc</b><span data-zh="关闭聊天室；点窗口外的灰色区域也可以。" data-en="Close the chatroom. Clicking the grey area outside also works.">关闭聊天室；点窗口外的灰色区域也可以。</span></li>
+                <li><b>Esc</b><span data-zh="关闭聊天室；点窗口外的毛玻璃区域也可以。" data-en="Close the chatroom. Clicking the frosted glass outside also works.">关闭聊天室；点窗口外的毛玻璃区域也可以。</span></li>
+                <li><b>🗑</b><span data-zh="清空当前对话（点两次确认）。最近的对话会自动保存在这台设备上。" data-en="Clear this conversation (tap twice to confirm). Recent chats are saved on this device.">清空当前对话（点两次确认）。最近的对话会自动保存在这台设备上。</span></li>
+                <li><b>👍 👎</b><span data-zh="给刚才那一条回答反馈；点 👎 可以补一句原因。" data-en="Rate the reply above; after 👎 you can add a short reason.">给刚才那一条回答反馈；点 👎 可以补一句原因。</span></li>
               </ul>
             </section>
             <p class="cr-help-foot" data-zh="像素风界面 · V3.5.0" data-en="Pixel UI · V3.5.0">像素风界面 · V3.5.0</p>
@@ -2218,6 +2264,28 @@
       var busy = false;
       var welcomeEl = null;
 
+      // ===== V3.9.0 会话记忆 / 作品链接 / 示例问题 =====
+      var STORE_KEY = 'twin-chat-session-v1';
+      var FEEDBACK_URL = 'https://dhydtsaabtxdoepqyxeo.supabase.co/rest/v1/feedback';
+      var LINKS = [
+        ['\u86cb\u86cb\u9910\u5385', 'https://scratch.mit.edu/projects/1382097434'],
+        ['MedTrace', 'https://dianna0136.github.io/my-homepage/medtrace.html'],
+        ['\u7eb8\u7075 \u00b7 \u573a\u666f\u96c6', 'https://dianna0136.github.io/my-homepage/zhiling-scenes.html'],
+        ['\u7eb8\u7075\u573a\u666f\u96c6', 'https://dianna0136.github.io/my-homepage/zhiling-scenes.html'],
+        ['\u9999\u6e2f\u5316 RPG', 'https://dianna0136.github.io/hk-rpg/'],
+        ['\u9999\u6e2f\u5316RPG', 'https://dianna0136.github.io/hk-rpg/'],
+        ['\u68c9\u82b1\u5a03\u5a03 & \u62fc\u8c46', 'https://dianna0136.github.io/my-homepage/gallery-crafts.html'],
+        ['\u68c9\u82b1\u5a03\u5a03&\u62fc\u8c46', 'https://dianna0136.github.io/my-homepage/gallery-crafts.html']
+      ];
+      var CHIPS = [
+        [['\u4f60\u662f\u8c01\uff1f', 'Who are you?'], ['\u4f60\u5728\u505a\u4ec0\u4e48\u9879\u76ee\uff1f', 'What are you working on?'], ['\u4f60\u600e\u4e48\u770b\u56e2\u961f\u5408\u4f5c\uff1f', 'How do you see teamwork?'], ['\u600e\u4e48\u8054\u7cfb\u4f60\uff1f', 'How can I reach you?']],
+        [['\u4f60\u505a\u8fc7\u54ea\u4e9b\u4f5c\u54c1\uff1f', 'What have you built?'], ['\u86cb\u86cb\u9910\u5385\u600e\u4e48\u73a9\uff1f', 'How do I play Egg Restaurant?'], ['MedTrace \u662f\u505a\u4ec0\u4e48\u7684\uff1f', 'What is MedTrace for?'], ['\u7eb8\u7075\u573a\u666f\u96c6\u662f\u4ec0\u4e48\uff1f', 'What is the Paper Spirit scenes?']],
+        [['\u4f60\u5e73\u65f6\u559c\u6b22\u505a\u4ec0\u4e48\uff1f', 'What do you do for fun?'], ['\u4e3a\u4ec0\u4e48\u559c\u6b22\u68c9\u82b1\u5a03\u5a03\uff1f', 'Why cotton dolls?'], ['\u6700\u8fd1\u5728\u542c\u4ec0\u4e48\u6b4c\uff1f', 'What are you listening to?'], ['\u4f60\u73a9\u4ec0\u4e48\u6e38\u620f\uff1f', 'What games do you play?']],
+        [['\u4f60\u5728\u5b66\u4ec0\u4e48\uff1f', 'What are you studying?'], ['\u667a\u80fd\u533b\u5b66\u5de5\u7a0b\u5b66\u4ec0\u4e48\uff1f', 'What does intelligent medical engineering cover?'], ['\u4f60\u600e\u4e48\u770b AI\uff1f', 'What do you think of AI?'], ['\u8fd9\u4e2a\u4e3b\u9875\u662f\u600e\u4e48\u505a\u7684\uff1f', 'How did you build this site?']]
+      ];
+      var chipIndex = 0;
+      var chipOpened = false;
+
       function isEn() { return document.body.classList.contains('lang-en'); }
       function pick(zh, en) { return isEn() ? en : zh; }
 
@@ -2233,6 +2301,192 @@
         logEl.appendChild(wrap);
         scrollDown();
         return bubble;
+      }
+
+      function setBusy(v) { busy = v; if (sendEl) sendEl.disabled = v; }
+      function appendBot() { return addMsg('bot', ''); }
+
+      function escHtml(str) {
+        return String(str).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      function linkFor(name) {
+        for (var i = 0; i < LINKS.length; i++) {
+          if (LINKS[i][0] === name) return LINKS[i][1];
+        }
+        return '';
+      }
+
+      // 把作品名和裸网址变成可点击链接，其余文本转义
+      function renderRich(el, text) {
+        if (!el) return;
+        var names = LINKS.map(function (p) { return p[0]; }).sort(function (a, b) { return b.length - a.length; });
+        var re = new RegExp('(https?:\\/\\/[^\\s<>"\'\)\uff09]+)|(' + names.map(function (n) {
+          return n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s*');
+        }).join('|') + ')', 'g');
+        var out = '';
+        var last = 0;
+        var m;
+        while ((m = re.exec(text)) !== null) {
+          out += escHtml(text.slice(last, m.index));
+          var href = m[1] ? m[1] : linkFor(m[2]);
+          if (!href && m[2]) {
+            for (var i = 0; i < LINKS.length; i++) {
+              if (m[2].replace(/\s+/g, '') === LINKS[i][0].replace(/\s+/g, '')) { href = LINKS[i][1]; break; }
+            }
+          }
+          if (href) {
+            out += '<a href="' + escHtml(href) + '" target="_blank" rel="noopener noreferrer">' + escHtml(m[0]) + '</a>';
+          } else {
+            out += escHtml(m[0]);
+          }
+          last = m.index + m[0].length;
+          if (m[0].length === 0) re.lastIndex++;
+        }
+        out += escHtml(text.slice(last));
+        el.innerHTML = out;
+      }
+
+      // 回答反馈：👍 直接提交，👎 可补一句原因
+      function feedbackDone(fb, ok) {
+        fb.innerHTML = '';
+        var span = document.createElement('span');
+        span.className = ok ? 'fb-done' : 'fb-err';
+        span.textContent = ok
+          ? pick('谢谢你的反馈', 'Thanks for the feedback')
+          : pick('没发出去，稍后再试', "Couldn't send, try again later");
+        fb.appendChild(span);
+      }
+
+      function sendFeedback(rating, question, answer, why) {
+        return fetch(FEEDBACK_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': TWIN_KEY,
+            'Authorization': 'Bearer ' + TWIN_KEY,
+            'Prefer': 'return=minimal'
+          },
+          body: JSON.stringify({
+            name: '\u533f\u540d\u8bbf\u5ba2',
+            relation: rating === 'up' ? '\u5206\u8eab\u56de\u7b54\u00b7\u6709\u5e2e\u52a9' : '\u5206\u8eab\u56de\u7b54\u00b7\u6ca1\u5e2e\u52a9',
+            device: 'twin-chat',
+            message: JSON.stringify({ q: question, a: answer, why: why || '', v: 'v3.9.0' }),
+            version: 'v3.9.0'
+          })
+        }).then(function (res) { if (!res.ok) throw new Error('http ' + res.status); return true; });
+      }
+
+      function addFeedback(wrap, question, answer) {
+        if (!wrap || !question || !answer || wrap.querySelector('.twin-fb')) return;
+        var fb = document.createElement('div');
+        fb.className = 'twin-fb';
+        var note = document.createElement('span');
+        note.className = 'fb-note';
+        note.textContent = pick('\u8fd9\u4e2a\u56de\u7b54\u6709\u5e2e\u52a9\u5417\uff1f', 'Was this helpful?');
+        var up = document.createElement('button');
+        up.type = 'button'; up.textContent = '\ud83d\udc4d'; up.setAttribute('aria-label', '\u6709\u5e2e\u52a9');
+        var down = document.createElement('button');
+        down.type = 'button'; down.textContent = '\ud83d\udc4e'; down.setAttribute('aria-label', '\u6ca1\u5e2e\u52a9');
+        fb.appendChild(note); fb.appendChild(up); fb.appendChild(down);
+        wrap.appendChild(fb);
+
+        function lock() {
+          up.disabled = true; down.disabled = true;
+          up.classList.remove('on'); down.classList.remove('on');
+        }
+        up.addEventListener('click', function () {
+          if (up.disabled) return;
+          lock(); up.classList.add('on');
+          sendFeedback('up', question, answer).then(function () { feedbackDone(fb, true); }).catch(function () { feedbackDone(fb, false); });
+        });
+        down.addEventListener('click', function () {
+          if (down.disabled) return;
+          lock(); down.classList.add('on');
+          var row = document.createElement('div');
+          row.className = 'fb-why';
+          var input = document.createElement('input');
+          input.type = 'text'; input.maxLength = 120;
+          input.placeholder = pick('\u54ea\u91cc\u6ca1\u5e2e\u4e0a\u5fd9\uff1f\uff08\u53ef\u4e0d\u586b\uff09', 'What was off? (optional)');
+          var submit = document.createElement('button');
+          submit.type = 'button';
+          submit.textContent = pick('\u53d1\u9001', 'Send');
+          row.appendChild(input); row.appendChild(submit);
+          fb.appendChild(row);
+          input.focus();
+          submit.addEventListener('click', function () {
+            submit.disabled = true;
+            sendFeedback('down', question, answer, input.value.trim())
+              .then(function () { feedbackDone(fb, true); })
+              .catch(function () { submit.disabled = false; note.textContent = pick('\u6ca1\u53d1\u51fa\u53bb\uff0c\u7a0d\u540e\u518d\u8bd5', "Couldn't send, try again"); });
+          });
+        });
+      }
+
+      function refreshFeedbackLang() {
+        logEl.querySelectorAll('.twin-fb').forEach(function (fb) {
+          if (fb.querySelector('.fb-done') || fb.querySelector('.fb-err')) return;
+          var note = fb.querySelector('.fb-note');
+          if (note) note.textContent = pick('\u8fd9\u4e2a\u56de\u7b54\u6709\u5e2e\u52a9\u5417\uff1f', 'Was this helpful?');
+          var why = fb.querySelector('.fb-why input');
+          if (why) why.placeholder = pick('\u54ea\u91cc\u6ca1\u5e2e\u4e0a\u5fd9\uff1f\uff08\u53ef\u4e0d\u586b\uff09', 'What was off? (optional)');
+          var send = fb.querySelector('.fb-why button');
+          if (send) send.textContent = pick('\u53d1\u9001', 'Send');
+        });
+      }
+
+      function saveSession() {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(history.slice(-12))); } catch (e) {}
+      }
+
+      function clearSession() {
+        history = [];
+        try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+        logEl.innerHTML = '';
+        welcomeEl = null;
+        addWelcome();
+      }
+
+      function restoreSession() {
+        var arr = [];
+        try { arr = JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); } catch (e) { arr = []; }
+        if (!Array.isArray(arr) || !arr.length) { addWelcome(); return; }
+        arr = arr.filter(function (m) {
+          return m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string' && m.content;
+        }).slice(-12);
+        if (!arr.length) { addWelcome(); return; }
+        history = arr.slice();
+        var lastQ = '';
+        var lastBot = -1;
+        for (var i = 0; i < arr.length; i++) { if (arr[i].role === 'assistant') lastBot = i; }
+        arr.forEach(function (m, idx) {
+          if (m.role === 'user') {
+            addMsg('user', m.content);
+            lastQ = m.content;
+          } else {
+            var b = addMsg('bot', m.content);
+            renderRich(b, m.content);
+            if (idx === lastBot) addFeedback(b.parentNode, lastQ, m.content);
+          }
+        });
+        scrollDown();
+      }
+
+      function renderChips(index) {
+        if (!suggestEl) return;
+        var group = CHIPS[index % CHIPS.length] || CHIPS[0];
+        suggestEl.innerHTML = '';
+        group.forEach(function (pair) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'twin-chip cr-chip';
+          b.dataset.askZh = pair[0];
+          b.dataset.askEn = pair[1];
+          b.textContent = isEn() ? pair[1] : pair[0];
+          suggestEl.appendChild(b);
+        });
       }
 
       function addWelcome() {
@@ -2345,6 +2599,10 @@
             history.push({ role: 'user', content: text });
             history.push({ role: 'assistant', content: acc });
             if (history.length > 12) history = history.slice(-12);
+            renderRich(botBubble, acc);
+            addFeedback(botBubble.parentNode, text, acc);
+            saveSession();
+            scrollDown();
           }
         } catch (e) {
           showError(botBubble, pick('网络不太稳定，请稍后再试。', 'Network issue. Please try again.'));
@@ -2372,11 +2630,14 @@
       var observer = new MutationObserver(function () {
         syncPlaceholder();
         resetWelcomeText();
+        renderChips(chipIndex);
+        refreshFeedbackLang();
       });
       observer.observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
       syncPlaceholder();
-      addWelcome();
+      renderChips(0);
+      restoreSession();
 
       // ===== V3.5.0 聊天室开关 =====
       var overlayEl = document.getElementById('chatroom');
@@ -2391,6 +2652,11 @@
 
       function openChat() {
         if (!overlayEl) return;
+        if (chipOpened) {
+          chipIndex = (chipIndex + 1) % CHIPS.length;
+          renderChips(chipIndex);
+        }
+        chipOpened = true;
         overlayEl.classList.add('open');
         overlayEl.setAttribute('aria-hidden', 'false');
         document.body.classList.add('cr-lock');
@@ -2403,6 +2669,20 @@
         overlayEl.setAttribute('aria-hidden', 'true');
         document.body.classList.remove('cr-lock');
       }
+      var clearEl = document.getElementById('crClear');
+      var clearTimer = null;
+      if (clearEl) clearEl.addEventListener('click', function () {
+        if (clearEl.dataset.armed === '1') {
+          clearTimeout(clearTimer);
+          clearEl.dataset.armed = '0';
+          clearSession();
+          showToast(pick('对话已清空', 'Conversation cleared'));
+          return;
+        }
+        clearEl.dataset.armed = '1';
+        showToast(pick('再点一次清空对话', 'Tap again to clear'));
+        clearTimer = setTimeout(function () { clearEl.dataset.armed = '0'; }, 3000);
+      });
       if (openEl) openEl.addEventListener('click', openChat);
       if (closeEl) closeEl.addEventListener('click', closeChat);
       if (minEl) minEl.addEventListener('click', closeChat);
