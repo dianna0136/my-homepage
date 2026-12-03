@@ -4,6 +4,7 @@
 # 站点页面
 !index.html
 !gallery-crafts.html
+!medtrace.html
 
 # 展示页照片
 !gallery-images/
@@ -17,6 +18,12 @@
 !mascot-whitebunny.png
 !scratch-milkdragon.png
 !hk-rpg-thumb.png
+!medtrace-thumb.png
+!medtrace-home.png
+!medtrace-case.png
+!medtrace-skill-reading.png
+!medtrace-skill-topic.png
+!medtrace-skill-quiz.png
 !cursor-bunny.png
 !cursor-cat.png
 !cursor-bunny-btn.png

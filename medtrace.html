@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MedTrace · 医学影像读片教学辅助 · 吴宇桐</title>
+<style>
+:root {
+  --paper: #fbf8f9;
+  --paper-2: #f4eef1;
+  --card: #ffffff;
+  --rose: #c4697e;
+  --rose-deep: #a85470;
+  --pink: #e4b6c2;
+  --pink-soft: #f7e8ec;
+  --blush: #faeef2;
+  --gray: #6a6368;
+  --gray-strong: #4a4348;
+  --gray-soft: #989097;
+  --mint: #6fb3a3;
+  --mint-deep: #4f9284;
+  --mint-soft: #e8f5f1;
+  --blue: #4b6ee8;
+  --serif: "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", "Songti SC", "STSong", "SimSun", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --mono: "SFMono-Regular", Menlo, Consolas, "Courier New", monospace;
+  --radius: 26px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  color: var(--gray);
+  background:
+    radial-gradient(1050px 540px at 12% -4%, var(--blush) 0%, rgba(255,255,255,0) 62%),
+    radial-gradient(920px 470px at 96% 6%, #eef6f4 0%, rgba(255,255,255,0) 58%),
+    var(--paper);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+/* 背景枝条（与主页同款） */
+body::before, body::after {
+  content: "";
+  position: fixed;
+  top: 36px; width: 200px; height: 680px;
+  background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgNjgwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjY4MCIgZmlsbD0ibm9uZSI+PHBhdGggZD0iTTQwIDggQyA4NiAxMTgsIDUyIDI0OCwgOTYgMzUwIEMgMTI4IDQyOCwgMTAwIDUyOCwgMTUwIDY2MCIgc3Ryb2tlPSIjZDZjMWM5IiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik02MCAxNjAgQyAxMDQgMTU4LCAxMzIgMTMwLCAxNTggMTIyIiBzdHJva2U9IiNkNmMxYzkiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTcyIDI3MCBDIDExMiAyNTgsIDE0MCAyMjYsIDE2MCAyMTIiIHN0cm9rZT0iI2Q2YzFjOSIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTA0IDQxNiBDIDQ2IDQxNCwgMTQgMzgyLCA0IDM2MiIgc3Ryb2tlPSIjZDZjMWM5IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMjAgNTIwIEMgMTc2IDUxMiwgMTQ2IDQ3OCwgMTc4IDQ1MiIgc3Ryb2tlPSIjYzliMGJhIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxnIGZpbGw9IiNlY2NhZDMiPjxlbGxpcHNlIGN4PSIxNjAiIGN5PSI5NiIgcng9IjExIiByeT0iMjciIHRyYW5zZm9ybT0icm90YXRlKDQ0IDE2MCA5NikiLz48ZWxsaXBzZSBjeD0iMTYwIiBjeT0iMjA0IiByeD0iMTEiIHJ5PSIyNyIgdHJhbnNmb3JtPSJyb3RhdGUoMzQgMTYwIDIwNCkiLz48ZWxsaXBzZSBjeD0iNDgiIGN5PSIzNTYiIHJ4PSIxMiIgcnk9IjI5IiB0cmFuc2Zvcm09InJvdGF0ZSgtMjIgNDggMzU2KSIvPjxlbGxpcHNlIGN4PSIxMjAiIGN5PSI1MTIiIHJ4PSIxMSIgcnk9IjI3IiB0cmFuc2Zvcm09InJvdGF0ZSgxOCAxMjAgNTEyKSIvPjxlbGxpcHNlIGN4PSIxNTAiIGN5PSI2MDAiIHJ4PSIxMSIgcnk9IjI3IiB0cmFuc2Zvcm09InJvdGF0ZSgyNiAxNTAgNjAwKSIvPjwvZz48ZyBmaWxsPSIjZjRkYmUyIj48ZWxsaXBzZSBjeD0iMTc0IiBjeT0iODQiIHJ4PSIxMCIgcnk9IjI1IiB0cmFuc2Zvcm09InJvdGF0ZSg1OCAxNzQgODQpIi8+PGVsbGlwc2UgY3g9IjE3NiIgY3k9IjE5MiIgcng9IjEwIiByeT0iMjQiIHRyYW5zZm9ybT0icm90YXRlKDUyIDE3NiAxOTIpIi8+PGVsbGlwc2UgY3g9IjYwIiBjeT0iMzc0IiByeD0iMTAiIHJ5PSIyNSIgdHJhbnNmb3JtPSJyb3RhdGUoLTQ2IDYwIDM3NCkiLz48ZWxsaXBzZSBjeD0iMTUwIiBjeT0iNTAwIiByeD0iMTAiIHJ5PSIyNCIgdHJhbnNmb3JtPSJyb3RhdGUoMzggMTUwIDUwMCkiLz48L2c+PGcgZmlsbD0iI2ZmZiI+PGNpcmNsZSBjeD0iMTc4IiBjeT0iMTMyIiByPSI3Ii8+PGNpcmNsZSBjeD0iMTg4IiBjeT0iMTIxIiByPSI5Ii8+PGNpcmNsZSBjeD0iMTg0IiBjeT0iMTQ2IiByPSI2Ii8+PGNpcmNsZSBjeD0iMTIiIGN5PSIzNDAiIHI9IjYiLz48Y2lyY2xlIGN4PSIxNzYiIGN5PSI0NjgiIHI9IjciLz48Y2lyY2xlIGN4PSIxNjYiIGN5PSI0NzgiIHI9IjYiLz48L2c+PGcgZmlsbD0iI2VlZDNkYSI+PGNpcmNsZSBjeD0iMTgyIiBjeT0iMTMyIiByPSIxMSIvPjxjaXJjbGUgY3g9IjE2IiBjeT0iMzQyIiByPSI4Ii8+PGNpcmNsZSBjeD0iMTc4IiBjeT0iNDcwIiByPSI5Ii8+PC9nPjwvc3ZnPg==') no-repeat left top / auto 100%;
+  opacity: .4; pointer-events: none; z-index: 0;
+}
+body::before { left: 0; }
+body::after { right: 0; transform: scaleX(-1); top: auto; bottom: 36px; }
+
+.drift {
+  position: fixed; z-index: 0; pointer-events: none;
+  font-size: var(--sz); opacity: var(--op);
+  animation: driftA var(--t) ease-in-out var(--d) infinite alternate;
+  filter: drop-shadow(0 2px 3px rgba(196,105,126,.12));
+}
+@keyframes driftA { from { transform: translateY(0) rotate(0deg); } to { transform: translateY(-24px) rotate(8deg); } }
+@keyframes driftB { from { transform: translateY(0) rotate(0deg); } to { transform: translateY(16px) rotate(-10deg); } }
+
+.wrap { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto; padding: 0 24px 64px; }
+
+/* 顶部条 */
+.topbar { display: flex; align-items: center; justify-content: space-between; padding: 22px 0 6px; }
+.back-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: var(--rose); text-decoration: none; font-weight: 600; font-size: 14.5px;
+  padding: 9px 16px; border-radius: 999px; background: rgba(255,255,255,.75);
+  box-shadow: 0 6px 16px rgba(176,116,138,.12); transition: transform .18s, box-shadow .18s;
+}
+.back-link:hover { transform: translateX(-3px) translateY(-1px); box-shadow: 0 10px 20px rgba(176,116,138,.18); color: var(--rose-deep); }
+.lang-btn {
+  border: none; cursor: pointer; font-family: var(--serif); font-size: 14px; font-weight: 700;
+  color: var(--rose-deep); background: rgba(255,255,255,.75);
+  padding: 9px 18px; border-radius: 999px; box-shadow: 0 6px 16px rgba(176,116,138,.12);
+  transition: transform .18s, box-shadow .18s;
+}
+.lang-btn:hover { transform: translateY(-2px); background: #fff; box-shadow: 0 10px 20px rgba(176,116,138,.2); }
+
+/* Hero */
+.hero { text-align: center; padding: 46px 0 30px; }
+.eyebrow {
+  display: inline-block; color: var(--mint-deep); font-size: 12px; font-weight: 700;
+  letter-spacing: 4px; text-transform: uppercase;
+  background: rgba(255,255,255,.7); padding: 6px 16px; border-radius: 999px;
+  box-shadow: inset 0 0 0 1.5px dashed #b9ddd4;
+}
+.hero h1 {
+  font-family: var(--serif); font-weight: 600; color: var(--gray-strong);
+  font-size: 52px; margin: 16px 0 2px; letter-spacing: 1px;
+}
+.hero h1 em { font-style: italic; color: var(--mint-deep); }
+.hero .sub {
+  font-family: var(--serif); font-size: 21px; color: var(--rose-deep);
+  letter-spacing: 2px; margin-bottom: 16px;
+}
+.hero .lead { max-width: 660px; margin: 0 auto; color: var(--gray); font-size: 15.5px; line-height: 1.9; }
+.tags { display: flex; flex-wrap: wrap; gap: 9px; justify-content: center; margin-top: 20px; }
+.tags span {
+  font-size: 12.5px; font-weight: 600; color: var(--mint-deep);
+  background: #fff; border-radius: 999px; padding: 6px 14px;
+  box-shadow: 0 4px 12px rgba(111,179,163,.16), inset 0 0 0 1px rgba(111,179,163,.18);
+}
+.tags span.pink { color: var(--rose-deep); box-shadow: 0 4px 12px rgba(196,105,126,.14), inset 0 0 0 1px rgba(196,105,126,.16); }
+
+/* 通用板块 */
+section.block { margin-top: 54px; }
+.sec-head { text-align: center; margin-bottom: 26px; }
+.sec-head .badge {
+  display: inline-block; font-size: 22px; background: #fff; border-radius: 50%;
+  width: 52px; height: 52px; line-height: 52px; box-shadow: 0 8px 18px rgba(176,116,138,.16);
+  margin-bottom: 8px; animation: bob 3s ease-in-out infinite;
+}
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.sec-head h2 { font-family: var(--serif); font-weight: 600; font-size: 30px; color: var(--gray-strong); }
+.sec-head p { color: var(--gray-soft); font-size: 14.5px; margin-top: 4px; }
+
+/* 双形态 */
+.modes { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: stretch; }
+.mode-card {
+  background: #fff; border-radius: var(--radius); padding: 26px 24px;
+  box-shadow: 0 16px 30px rgba(176,116,138,.12), inset 0 2px 6px rgba(255,255,255,.9);
+  border-top: 4px solid var(--mint); position: relative;
+}
+.mode-card.web { border-top-color: var(--pink); }
+.mode-label { font-size: 11px; font-weight: 700; letter-spacing: 2.5px; color: var(--mint-deep); text-transform: uppercase; }
+.mode-card.web .mode-label { color: var(--rose-deep); }
+.mode-card h3 { font-family: var(--serif); font-size: 21px; color: var(--gray-strong); margin: 6px 0 8px; }
+.mode-card p { font-size: 13.8px; color: var(--gray-soft); line-height: 1.8; }
+.mode-card .mini-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+.mode-card .mini-tags span {
+  font-size: 11.5px; font-weight: 600; color: #5b8179;
+  background: var(--mint-soft); border-radius: 999px; padding: 4px 11px;
+}
+.mode-card.web .mini-tags span { color: var(--rose-deep); background: var(--blush); }
+.mode-connector {
+  align-self: center; font-family: var(--serif); font-size: 13px; color: var(--mint-deep);
+  text-align: center; line-height: 1.5; writing-mode: vertical-rl; letter-spacing: 2px;
+}
+
+/* 截图 */
+.shots-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.shots-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.subhead { display: flex; align-items: center; gap: 12px; margin: 30px 0 14px; }
+.subhead:first-of-type { margin-top: 6px; }
+.subhead .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); flex: none; }
+.subhead .dot.pink { background: var(--pink); }
+.subhead h3 { font-family: var(--serif); font-size: 19px; color: var(--gray-strong); }
+.subhead span { font-size: 12.5px; color: var(--gray-soft); }
+.shot {
+  background: #fff; border-radius: 20px; padding: 9px 9px 8px;
+  box-shadow: 0 14px 26px rgba(176,116,138,.12), inset 0 2px 6px rgba(255,255,255,.9);
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+.shot:hover { transform: translateY(-5px); box-shadow: 0 22px 36px rgba(176,116,138,.19); }
+.shot img {
+  width: 100%; display: block; border-radius: 12px;
+  border: 1px solid #eee6ea; background: #fff;
+}
+.shot figcaption { padding: 8px 4px 2px; color: var(--gray-soft); font-size: 12px; line-height: 1.6; }
+.shot figcaption b { display: block; color: var(--gray-strong); font-size: 13.5px; font-weight: 700; }
+.shot figcaption a { color: var(--mint-deep); text-decoration: none; font-weight: 600; white-space: nowrap; }
+.shot figcaption a:hover { text-decoration: underline; }
+
+/* 三个核心功能 */
+.cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.feat-card {
+  background: #fff; border-radius: 22px; padding: 24px 22px;
+  box-shadow: 0 12px 24px rgba(176,116,138,.1), inset 0 2px 5px rgba(255,255,255,.9);
+  transition: transform .2s ease, box-shadow .2s ease; display: flex; flex-direction: column;
+}
+.feat-card:hover { transform: translateY(-4px); box-shadow: 0 18px 30px rgba(176,116,138,.16); }
+.feat-card .ico { font-size: 22px; }
+.feat-card h3 { font-family: var(--serif); font-size: 18px; color: var(--gray-strong); margin: 8px 0 6px; }
+.feat-card p { font-size: 13.6px; color: var(--gray-soft); line-height: 1.8; flex: 1; }
+.prompt {
+  display: block; font-family: var(--mono); font-size: 11.5px; line-height: 1.6;
+  background: #f3faf8; color: #4f7f74; border-radius: 9px;
+  padding: 8px 11px; margin-top: 12px; word-break: break-word;
+}
+
+/* Skill 结构 */
+.skill-box {
+  display: grid; grid-template-columns: 1.05fr .95fr; gap: 20px;
+  background: #fff; border-radius: var(--radius); padding: 26px;
+  box-shadow: 0 16px 30px rgba(176,116,138,.12), inset 0 2px 6px rgba(255,255,255,.9);
+}
+.tree {
+  font-family: var(--mono); font-size: 13px; line-height: 1.9;
+  background: #fbf7f9; border-radius: 16px; padding: 18px 18px;
+  color: #6d6268; overflow-x: auto; white-space: pre;
+  box-shadow: inset 0 2px 8px rgba(160,110,140,.08);
+}
+.tree b { color: var(--mint-deep); font-weight: 700; }
+.tree .dim { color: #b0a4ab; }
+.skill-copy h3 { font-family: var(--serif); font-size: 20px; color: var(--gray-strong); margin-bottom: 8px; }
+.skill-copy p { font-size: 14px; color: var(--gray-soft); line-height: 1.85; margin-bottom: 12px; }
+.skill-copy ul { list-style: none; display: grid; gap: 8px; }
+.skill-copy li { font-size: 13.8px; color: var(--gray); padding-left: 18px; position: relative; }
+.skill-copy li::before { content: "•"; position: absolute; left: 2px; color: var(--mint); font-weight: 700; }
+.install {
+  font-family: var(--mono); font-size: 12px; line-height: 1.8;
+  background: #f3faf8; color: #4f7f74; border-radius: 10px;
+  padding: 10px 12px; margin: 10px 0 4px; overflow-x: auto; white-space: pre;
+}
+.install .c { color: #a9b7b2; }
+.skill-stats { display: flex; gap: 24px; margin-top: 16px; flex-wrap: wrap; }
+.skill-stats div { min-width: 86px; }
+.skill-stats strong { display: block; font-family: var(--serif); font-size: 24px; color: var(--mint-deep); line-height: 1.2; }
+.skill-stats span { font-size: 12px; color: var(--gray-soft); }
+
+/* 边界 */
+.boundary {
+  background: linear-gradient(135deg, #ffffff, #fdf6f8);
+  border-radius: var(--radius); padding: 26px 28px;
+  box-shadow: 0 14px 26px rgba(176,116,138,.1), inset 0 0 0 1.5px rgba(196,105,126,.14);
+}
+.boundary h3 { font-family: var(--serif); font-size: 20px; color: var(--rose-deep); margin-bottom: 10px; }
+.boundary ul { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 24px; }
+.boundary li { font-size: 13.8px; color: var(--gray); padding-left: 20px; position: relative; }
+.boundary li::before { content: "✓"; position: absolute; left: 0; color: var(--mint); font-weight: 700; }
+.note { font-size: 12.5px; color: var(--gray-soft); margin-top: 14px; }
+
+/* 我的工作 */
+.me { display: flex; gap: 20px; align-items: flex-start; background: #fff; border-radius: var(--radius); padding: 26px 28px; box-shadow: 0 14px 26px rgba(176,116,138,.1); }
+.me .avatar { flex: none; width: 60px; height: 60px; border-radius: 50%; object-fit: cover; box-shadow: 0 6px 14px rgba(176,116,138,.2); }
+.me h3 { font-family: var(--serif); font-size: 19px; color: var(--gray-strong); margin-bottom: 6px; }
+.me p { font-size: 14px; color: var(--gray-soft); line-height: 1.85; }
+
+/* Footer */
+footer { text-align: center; margin-top: 60px; color: var(--gray-soft); font-size: 13px; }
+footer a { color: var(--rose); text-decoration: none; font-weight: 600; }
+footer .tiny-hearts { letter-spacing: 4px; color: var(--pink); margin-bottom: 4px; }
+
+@media (max-width: 820px) {
+  .modes { grid-template-columns: 1fr; }
+  .mode-connector { writing-mode: horizontal-tb; padding: 2px 0; }
+  .shots-3 { grid-template-columns: 1fr; }
+  .shots-2 { grid-template-columns: 1fr; }
+  .cards-3 { grid-template-columns: 1fr; }
+  .skill-box { grid-template-columns: 1fr; }
+  .boundary ul { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 40px; }
+  .hero .sub { font-size: 18px; }
+}
+@media (max-width: 520px) {
+  .hero h1 { font-size: 34px; }
+  .me { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<span class="drift" style="--sz:32px; --op:.32; --t:16s; --d:0s;  left:6%;  top:18%; animation-name:driftA;">✿</span>
+<span class="drift" style="--sz:22px; --op:.4;  --t:21s; --d:-4s; left:91%; top:12%; animation-name:driftB;">✦</span>
+<span class="drift" style="--sz:28px; --op:.3;  --t:18s; --d:-7s; left:8%;  top:52%; animation-name:driftB;">☁️</span>
+<span class="drift" style="--sz:22px; --op:.38; --t:23s; --d:-9s; left:92%; top:46%; animation-name:driftA;">🎀</span>
+<span class="drift" style="--sz:26px; --op:.3;  --t:17s; --d:-2s; left:5%;  top:82%; animation-name:driftA;">✿</span>
+<span class="drift" style="--sz:24px; --op:.34; --t:20s; --d:-12s; left:90%; top:78%; animation-name:driftB;">✦</span>
+
+<div class="wrap">
+  <div class="topbar">
+    <a class="back-link" href="index.html" data-zh="← 返回主页" data-en="← Back to Homepage">← 返回主页</a>
+    <button class="lang-btn" id="langBtn">EN / 中</button>
+  </div>
+
+  <header class="hero">
+    <span class="eyebrow" data-zh="Hackathon · 赛道 B" data-en="Hackathon · Track B">Hackathon · 赛道 B</span>
+    <h1 data-zh="MedTrace" data-en="MedTrace">MedTrace</h1>
+    <div class="sub" data-zh="医学影像读片教学辅助" data-en="A reading aid for medical imaging study">医学影像读片教学辅助</div>
+    <p class="lead" data-zh="它有两个入口：一个是能装进任意智能体工作区的 Skill，三个核心功能是读图分析、介绍病名、出题自测；一个是把结果并排展示的网页外壳。Skill 是主体，网页只是它的一种呈现形式。" data-en="It has two entry points: a Skill you can install into any agent workspace, with three core abilities — image reading, topic lookup and quiz generation — and a web shell that lays the results side by side. The Skill is the core; the web app is just one way to show it.">它有两个入口：一个是能装进任意智能体工作区的 Skill，三个核心功能是读图分析、介绍病名、出题自测；一个是把结果并排展示的网页外壳。Skill 是主体，网页只是它的一种呈现形式。</p>
+    <div class="tags">
+      <span data-zh="可安装 Skill" data-en="Installable Skill">可安装 Skill</span>
+      <span data-zh="三个核心功能" data-en="Three core abilities">三个核心功能</span>
+      <span data-zh="网页版外壳" data-en="Web shell">网页版外壳</span>
+      <span class="pink" data-zh="非诊断用途" data-en="Not for diagnosis">非诊断用途</span>
+    </div>
+  </header>
+
+  <!-- 双形态 -->
+  <section class="block" style="margin-top: 34px;">
+    <div class="modes">
+      <div class="mode-card">
+        <div class="mode-label" data-zh="主线 · Skill" data-en="Core · The Skill">主线 · Skill</div>
+        <h3 data-zh="装进任意智能体工作区" data-en="Install it in any agent workspace">装进任意智能体工作区</h3>
+        <p data-zh="把 medtrace 目录放进工作区的 .opencode/skills/，新开会话就能用。解析、检索、定位、出题都在对话里完成，不依赖网页。" data-en="Drop the medtrace folder into .opencode/skills/ in a workspace and start a new session. Parsing, retrieval, locating and quizzing all happen in the conversation; no web app required.">把 medtrace 目录放进工作区的 .opencode/skills/，新开会话就能用。解析、检索、定位、出题都在对话里完成，不依赖网页。</p>
+        <div class="mini-tags">
+          <span data-zh="读图分析" data-en="Image reading">读图分析</span>
+          <span data-zh="介绍病名" data-en="Topic lookup">介绍病名</span>
+          <span data-zh="出题自测" data-en="Quiz + grading">出题自测</span>
+        </div>
+      </div>
+      <div class="mode-connector" data-zh="同一套能力" data-en="One engine">同一套能力</div>
+      <div class="mode-card web">
+        <div class="mode-label" data-zh="外壳 · 网页版" data-en="Shell · The web app">外壳 · 网页版</div>
+        <h3 data-zh="把结果并排摆出来" data-en="Lay the evidence side by side">把结果并排摆出来</h3>
+        <p data-zh="本地 Python + 原生 JS 做的界面：左边影像、右边文献原文，适合课堂投屏和逐项核对。它调用的是同一套 Skill 能力。" data-en="A local interface built with Python and vanilla JS: image on the left, quoted text on the right, good for classroom projection and checking line by line. It runs on the same Skill abilities.">本地 Python + 原生 JS 做的界面：左边影像、右边文献原文，适合课堂投屏和逐项核对。它调用的是同一套 Skill 能力。</p>
+        <div class="mini-tags">
+          <span data-zh="双证据并排" data-en="Side-by-side evidence">双证据并排</span>
+          <span data-zh="图上标注" data-en="Marks on the image">图上标注</span>
+          <span data-zh="本地运行" data-en="Runs locally">本地运行</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 做出来的样子 -->
+  <section class="block">
+    <div class="sec-head">
+      <div class="badge">🩻</div>
+      <h2 data-zh="做出来的样子" data-en="What it looks like">做出来的样子</h2>
+      <p data-zh="先看 Skill 在 DeepWorks 里的三段运行实录，再看网页版怎么把它摆出来。" data-en="First three real Skill runs inside DeepWorks, then how the web shell presents them.">先看 Skill 在 DeepWorks 里的三段运行实录，再看网页版怎么把它摆出来。</p>
+    </div>
+
+    <div class="subhead">
+      <span class="dot"></span>
+      <h3 data-zh="Skill 版 · 三个核心功能" data-en="The Skill · three core abilities">Skill 版 · 三个核心功能</h3>
+      <span data-zh="在对话里直接调用" data-en="called in the conversation">在对话里直接调用</span>
+    </div>
+    <div class="shots-3">
+      <figure class="shot">
+        <a href="medtrace-skill-reading.png" target="_blank" rel="noopener"><img src="medtrace-skill-reading.png" alt="Skill 读图分析实录" loading="lazy" /></a>
+        <figcaption>
+          <b data-zh="① 读图分析" data-en="① Image reading">① 读图分析</b>
+          <span data-zh="框出依据区域，逐字引用文献第 47 / 93 / 101 行，并写明不确定性。" data-en="Marks the evidence region, quotes lines 47 / 93 / 101 verbatim, and states what remains uncertain.">框出依据区域，逐字引用文献第 47 / 93 / 101 行，并写明不确定性。</span>
+        </figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="medtrace-skill-topic.png" target="_blank" rel="noopener"><img src="medtrace-skill-topic.png" alt="Skill 介绍病名实录" loading="lazy" /></a>
+        <figcaption>
+          <b data-zh="② 介绍病名" data-en="② Topic lookup">② 介绍病名</b>
+          <span data-zh="输入「肺水肿」：先讲影像上看到什么，再给文献原文和页码行号。" data-en="Type “pulmonary edema”: first what you see on the image, then the quoted source with page and line.">输入「肺水肿」：先讲影像上看到什么，再给文献原文和页码行号。</span>
+        </figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="medtrace-skill-quiz.png" target="_blank" rel="noopener"><img src="medtrace-skill-quiz.png" alt="Skill 出题自测实录" loading="lazy" /></a>
+        <figcaption>
+          <b data-zh="③ 出题自测" data-en="③ Quiz &amp; grading">③ 出题自测</b>
+          <span data-zh="围绕肺水肿出 3 道读片题，答完逐题判分，答错自动进错题本。" data-en="Three reading questions on pulmonary edema; answers are graded one by one, and misses go to a mistake log.">围绕肺水肿出 3 道读片题，答完逐题判分，答错自动进错题本。</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="subhead">
+      <span class="dot pink"></span>
+      <h3 data-zh="网页版 · Skill 的一个外壳" data-en="The web app · one shell for the Skill">网页版 · Skill 的一个外壳</h3>
+      <span data-zh="同一套能力，并排查看" data-en="same engine, side by side">同一套能力，并排查看</span>
+    </div>
+    <div class="shots-2">
+      <figure class="shot">
+        <a href="medtrace-home.png" target="_blank" rel="noopener"><img src="medtrace-home.png" alt="MedTrace 网页工作台" loading="lazy" /></a>
+        <figcaption>
+          <b data-zh="工作台" data-en="Workspace">工作台</b>
+          <span data-zh="上传影像与文献后开始提问，左侧保留历史会话。" data-en="Upload an image and a document, then ask; past sessions stay in the left column.">上传影像与文献后开始提问，左侧保留历史会话。</span>
+        </figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="medtrace-case.png" target="_blank" rel="noopener"><img src="medtrace-case.png" alt="MedTrace 网页双证据回答" loading="lazy" /></a>
+        <figcaption>
+          <b data-zh="双证据回答" data-en="Two-sided answer">双证据回答</b>
+          <span data-zh="左侧影像与标注框、右侧文献第 64 行原文并排，方便逐项核对。" data-en="The marked image on the left and line 64 of the source on the right, easy to check item by item.">左侧影像与标注框、右侧文献第 64 行原文并排，方便逐项核对。</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 三个核心功能 -->
+  <section class="block">
+    <div class="sec-head">
+      <div class="badge">🧠</div>
+      <h2 data-zh="三个核心功能" data-en="Three core abilities">三个核心功能</h2>
+      <p data-zh="装好 Skill 之后，在任意工作区直接说需求就行。" data-en="Once installed, just state the task in any workspace.">装好 Skill 之后，在任意工作区直接说需求就行。</p>
+    </div>
+    <div class="cards-3">
+      <div class="feat-card">
+        <div class="ico">🔬</div>
+        <h3 data-zh="读图分析" data-en="Image reading">读图分析</h3>
+        <p data-zh="给一张影像和一份章节文献，输出可见征象、依据区域框、逐字原文与行号；证据不足时明确写缺口，不硬给结论。只给影像时改用内置库，并注明未经用户文献核对。" data-en="Give it an image and a chapter: it returns visible signs, an evidence region, exact quotes and line numbers. When evidence is thin it names the gap instead of forcing a conclusion. With an image alone it falls back to the built-in library and says so.">给一张影像和一份章节文献，输出可见征象、依据区域框、逐字原文与行号；证据不足时明确写缺口，不硬给结论。只给影像时改用内置库，并注明未经用户文献核对。</p>
+        <code class="prompt" data-zh="$medtrace 请阅读这张影像和这份文献，这可能是什么病？" data-en="$medtrace Read this image and document — what could this be?">$medtrace 请阅读这张影像和这份文献，这可能是什么病？</code>
+      </div>
+      <div class="feat-card">
+        <div class="ico">📚</div>
+        <h3 data-zh="介绍病名" data-en="Topic lookup">介绍病名</h3>
+        <p data-zh="只输入病名，不用影像：按病名推断部位，进内置知识库检索，给出影像表现、文献原文、页码行号和配图。只讲库内内容，没有配图就写「暂无配图」。" data-en="Just a disease name, no image: it maps the name to a body region, searches the built-in library, and returns imaging findings, quoted text, page and line numbers, plus figures. It only uses what is in the library, and writes “no figure” when there is none.">只输入病名，不用影像：按病名推断部位，进内置知识库检索，给出影像表现、文献原文、页码行号和配图。只讲库内内容，没有配图就写「暂无配图」。</p>
+        <code class="prompt" data-zh="$medtrace 介绍一下肺水肿" data-en="$medtrace Introduce pulmonary edema">$medtrace 介绍一下肺水肿</code>
+      </div>
+      <div class="feat-card">
+        <div class="ico">📝</div>
+        <h3 data-zh="出题自测" data-en="Quiz &amp; grading">出题自测</h3>
+        <p data-zh="围绕指定主题或材料出读片题，题干和选项都取自文献里真实存在的描述；回答案后逐题判分、给原文依据，答错的自动进错题本，下次优先抽。" data-en="Generate reading questions on a topic or document, with stems and options drawn from real passages. After you answer, it grades each item, cites the source, and sends misses to a mistake log for next time.">围绕指定主题或材料出读片题，题干和选项都取自文献里真实存在的描述；回答案后逐题判分、给原文依据，答错的自动进错题本，下次优先抽。</p>
+        <code class="prompt" data-zh="$medtrace 围绕肺水肿出 3 道读片题" data-en="$medtrace Give me 3 reading questions on pulmonary edema">$medtrace 围绕肺水肿出 3 道读片题</code>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skill 结构 -->
+  <section class="block">
+    <div class="sec-head">
+      <div class="badge">🧩</div>
+      <h2 data-zh="Skill 里有什么" data-en="Inside the Skill">Skill 里有什么</h2>
+      <p data-zh="一套主流程、五个脚本，加上一个可直接查询的内置知识库。" data-en="One main workflow, five scripts, and a built-in knowledge base you can query directly.">一套主流程、五个脚本，加上一个可直接查询的内置知识库。</p>
+    </div>
+    <div class="skill-box">
+      <div class="tree"><b>medtrace/</b>
+├─ <b>SKILL.md</b>          <span class="dim">模式路由与主流程</span>
+├─ <b>scripts/</b>
+│  ├─ ingest.py      <span class="dim">文献 → 页码/行号</span>
+│  ├─ retrieve.py    <span class="dim">BM25 检索</span>
+│  ├─ locate.py      <span class="dim">逐字定位原文</span>
+│  ├─ overlay.py     <span class="dim">图上画框</span>
+│  └─ quiz.py        <span class="dim">出题 / 判分</span>
+├─ <b>references/</b>
+│  ├─ reading.md     <span class="dim">判读十步</span>
+│  ├─ quiz.md        <span class="dim">自测规则</span>
+│  └─ kb/            <span class="dim">22 条知识库条目</span>
+├─ <b>templates/</b>       <span class="dim">回答与拒答模板</span>
+└─ <b>examples/</b>        <span class="dim">真实示例</span></div>
+      <div class="skill-copy">
+        <h3 data-zh="装一次，任意工作区都能用" data-en="Install once, use in any workspace">装一次，任意工作区都能用</h3>
+        <p data-zh="作品的主体不是网页，而是这个 Skill。把它复制进工作区的 skills 目录，新开会话就能调用；网页只是额外做的一层可视化界面。" data-en="The core is this Skill, not the website. Copy it into a workspace's skills folder and call it in a new session; the web app is an extra visual layer.">作品的主体不是网页，而是这个 Skill。把它复制进工作区的 skills 目录，新开会话就能调用；网页只是额外做的一层可视化界面。</p>
+        <div class="install"><span class="c"># 任意支持 SKILL.md 的工作区</span>
+cp -r medtrace/ &lt;workspace&gt;/.opencode/skills/medtrace/</div>
+        <ul>
+          <li data-zh="支持 PDF / DOCX / Markdown / TXT，引用带页码与行号" data-en="PDF, DOCX, Markdown and TXT, with page and line numbers on every quote">支持 PDF / DOCX / Markdown / TXT，引用带页码与行号</li>
+          <li data-zh="中文提问也能检索英文文献，靠术语对照表补桥" data-en="Chinese questions can retrieve English text through a terminology bridge">中文提问也能检索英文文献，靠术语对照表补桥</li>
+          <li data-zh="同一份材料可以出题、判分，并记录错题" data-en="The same material can generate a quiz, grade it, and keep a mistake log">同一份材料可以出题、判分，并记录错题</li>
+        </ul>
+        <div class="skill-stats">
+          <div><strong>22</strong><span data-zh="内置知识库条目" data-en="built-in entries">内置知识库条目</span></div>
+          <div><strong>53</strong><span data-zh="在用征象" data-en="signs in use">在用征象</span></div>
+          <div><strong>5</strong><span data-zh="可复用脚本" data-en="reusable scripts">可复用脚本</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 边界 -->
+  <section class="block">
+    <div class="sec-head">
+      <div class="badge">🛡️</div>
+      <h2 data-zh="哪些事它不做" data-en="What it won't do">哪些事它不做</h2>
+      <p data-zh="这些边界写在 Skill 里，也写在网页上。" data-en="These limits live in the Skill and on the website.">这些边界写在 Skill 里，也写在网页上。</p>
+    </div>
+    <div class="boundary">
+      <h3 data-zh="教学辅助，不是诊断工具" data-en="A study aid, not a diagnostic tool">教学辅助，不是诊断工具</h3>
+      <ul>
+        <li data-zh="不下诊断结论，不给治疗方案或预后判断" data-en="No diagnosis, treatment plan, or prognosis">不下诊断结论，不给治疗方案或预后判断</li>
+        <li data-zh="不处理真实患者数据，演示只用公开教学影像" data-en="No real patient data; demos use public teaching images only">不处理真实患者数据，演示只用公开教学影像</li>
+        <li data-zh="模型框是粗定位，需要使用者自己校正" data-en="Model boxes are coarse and must be corrected by the user">模型框是粗定位，需要使用者自己校正</li>
+        <li data-zh="扫描版 PDF 不做 OCR，需要文字版文献" data-en="No OCR for scanned PDFs; text-based documents are required">扫描版 PDF 不做 OCR，需要文字版文献</li>
+      </ul>
+      <p class="note" data-zh="内部评测 11 例中 9 例通过；定位部分没有独立金标准，所以不对外宣称“定位准确率”。" data-en="9 of 11 internal evaluation cases passed. Localization has no independent gold standard, so no localization accuracy is claimed.">内部评测 11 例中 9 例通过；定位部分没有独立金标准，所以不对外宣称“定位准确率”。</p>
+    </div>
+  </section>
+
+  <!-- 我的工作 -->
+  <section class="block">
+    <div class="sec-head">
+      <div class="badge">🌱</div>
+      <h2 data-zh="我负责的部分" data-en="What I did">我负责的部分</h2>
+    </div>
+    <div class="me">
+      <img class="avatar" src="avatar-v1.5.png" alt="吴宇桐头像" />
+      <div>
+        <h3 data-zh="个人参赛 · 吴宇桐" data-en="Solo entry · Wu Yutong">个人参赛 · 吴宇桐</h3>
+        <p data-zh="选题、场景定义、Skill 流程与三个功能的脚本迭代、网页外壳的验收、演示录制和提交材料定稿。整个作品在 DeepWorks 工作区里完成，开发过程按阶段留档，能逐条解释每一步为什么这么改。" data-en="Topic selection, scenario definition, iterating the Skill workflow and the scripts behind its three abilities, acceptance of the web shell, demo recording and final submission materials. Built inside DeepWorks and documented stage by stage, so each design change can be explained.">选题、场景定义、Skill 流程与三个功能的脚本迭代、网页外壳的验收、演示录制和提交材料定稿。整个作品在 DeepWorks 工作区里完成，开发过程按阶段留档，能逐条解释每一步为什么这么改。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="tiny-hearts">♡ ♡ ♡</div>
+    <p data-zh="© <span id='year'>2026</span> 吴宇桐 · <a href='index.html'>返回主页</a>" data-en="© <span id='year'>2026</span> Wu Yutong · <a href='index.html'>Back to Home</a>">© <span id="year">2026</span> 吴宇桐 · <a href="index.html">返回主页</a></p>
+  </footer>
+</div>
+
+<script>
+  var yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+  var btn = document.getElementById('langBtn');
+  var isEn = false;
+  function apply(en) {
+    document.querySelectorAll('[data-zh]').forEach(function (el) {
+      if (el.hasAttribute('data-en')) el.innerHTML = en ? el.getAttribute('data-en') : el.getAttribute('data-zh');
+    });
+    document.body.classList.toggle('lang-en', en);
+    isEn = en;
+  }
+  btn.addEventListener('click', function () { apply(!isEn); });
+</script>
+</body>
+</html>
