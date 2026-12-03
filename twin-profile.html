@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>数字分身 · 人格档案 | 吴宇桐</title>
+  <meta name="description" content="数字分身的人格档案：它记住了什么、什么只概括回答、什么一律不答。" />
+  <style>
+    :root {
+      --paper: #fbf8f9;
+      --paper-2: #f4eef1;
+      --card: #ffffff;
+      --rose: #c4697e;
+      --rose-deep: #a85470;
+      --pink: #e4b6c2;
+      --pink-soft: #f7e8ec;
+      --blush: #faeef2;
+      --gray: #6a6368;
+      --gray-strong: #4a4348;
+      --gray-soft: #989097;
+      --line: #ece4e7;
+      --serif: "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", "Songti SC", "STSong", "SimSun", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --shadow-sm: 0 8px 20px rgba(176,116,138,.08);
+      --shadow: 0 18px 40px rgba(176,116,138,.12);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: var(--sans);
+      color: var(--gray);
+      background:
+        radial-gradient(900px 460px at 10% -6%, var(--blush) 0%, rgba(255,255,255,0) 62%),
+        radial-gradient(820px 420px at 98% 4%, #f2f6f5 0%, rgba(255,255,255,0) 58%),
+        var(--paper);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; top: 40px;
+      width: 170px; height: 620px;
+      background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 680' fill='none'><path d='M40 8C86 118 52 248 96 350c32 78 4 178 54 310' stroke='%23d6c1c9' stroke-width='7' stroke-linecap='round'/><path d='M60 160c44-2 72-30 98-38' stroke='%23d6c1c9' stroke-width='5' stroke-linecap='round'/><path d='M72 270c40-12 68-44 88-58' stroke='%23d6c1c9' stroke-width='5' stroke-linecap='round'/><path d='M104 416c-58-2-90-34-100-54' stroke='%23d6c1c9' stroke-width='5' stroke-linecap='round'/><g fill='%23eccad3'><ellipse cx='160' cy='96' rx='11' ry='27' transform='rotate(44 160 96)'/><ellipse cx='160' cy='204' rx='11' ry='27' transform='rotate(34 160 204)'/><ellipse cx='48' cy='356' rx='12' ry='29' transform='rotate(-22 48 356)'/></g></svg>") no-repeat left top / auto 100%;
+      opacity: .55; pointer-events: none; z-index: 0;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 26px 90px; position: relative; z-index: 1; }
+
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 20px 0 8px; }
+    .back {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13.5px; color: var(--gray-soft);
+      border: 1px solid var(--line); background: rgba(255,255,255,.75);
+      padding: 7px 14px; border-radius: 999px; transition: .18s;
+    }
+    .back:hover { color: var(--rose); border-color: var(--pink); transform: translateX(-2px); }
+    .brand { font-family: var(--serif); font-size: 15px; letter-spacing: 1px; color: var(--gray-strong); }
+
+    .hero { padding: 44px 0 34px; max-width: 700px; }
+    .eyebrow {
+      font-size: 11px; letter-spacing: .32em; color: var(--rose);
+      text-transform: uppercase; margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-family: var(--serif); font-weight: 600;
+      font-size: clamp(30px, 4.6vw, 46px); line-height: 1.35;
+      color: var(--gray-strong); letter-spacing: .5px;
+    }
+    .hero h1 span { color: var(--rose); font-style: italic; }
+    .lede { margin-top: 18px; font-size: 14.5px; line-height: 1.95; color: var(--gray); }
+    .lede strong { color: var(--rose-deep); font-weight: 600; }
+
+    .stats { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .stat {
+      background: #fff; border: 1px solid var(--line); border-radius: 16px;
+      padding: 12px 20px; box-shadow: var(--shadow-sm); min-width: 116px;
+    }
+    .stat b { display: block; font-family: var(--serif); font-size: 24px; color: var(--rose-deep); line-height: 1.2; }
+    .stat span { font-size: 11.5px; color: var(--gray-soft); letter-spacing: .06em; }
+
+    /* 三级分层 */
+    .levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 8px 0 34px; }
+    .level {
+      background: #fff; border: 1px solid var(--line); border-radius: 20px;
+      padding: 18px 20px; box-shadow: var(--shadow-sm);
+      border-top: 4px solid var(--pink);
+    }
+    .level.l2 { border-top-color: #b9c6d3; }
+    .level.l3 { border-top-color: #8d838a; }
+    .level .lv {
+      display: inline-block; font-size: 10.5px; letter-spacing: .12em;
+      padding: 2px 8px; border-radius: 4px; background: var(--pink-soft);
+      color: var(--rose-deep); margin-bottom: 8px;
+    }
+    .level.l2 .lv { background: #eef2f6; color: #5f7387; }
+    .level.l3 .lv { background: #f0ecee; color: #6c5f68; }
+    .level h3 { font-family: var(--serif); font-size: 16.5px; color: var(--gray-strong); margin-bottom: 6px; }
+    .level p { font-size: 12.5px; line-height: 1.85; color: var(--gray-soft); }
+
+    .section-head { display: flex; align-items: baseline; gap: 12px; margin: 0 0 14px; }
+    .section-head h2 { font-family: var(--serif); font-size: 22px; color: var(--gray-strong); font-weight: 600; }
+    .section-head .hint { font-size: 12px; color: var(--gray-soft); }
+
+    .group {
+      background: #fff; border: 1px solid var(--line); border-radius: 22px;
+      padding: 20px 24px 8px; box-shadow: var(--shadow-sm); margin-bottom: 14px;
+    }
+    .group-head { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+    .group-head .idx {
+      font-family: var(--serif); font-size: 12px; color: var(--rose);
+      width: 22px; height: 22px; border: 1px solid var(--pink); border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center; flex: none;
+    }
+    .group-head h2 { font-family: var(--serif); font-size: 18px; color: var(--gray-strong); font-weight: 600; }
+    .group-note { font-size: 11.5px; color: var(--gray-soft); margin: 0 0 10px 32px; }
+
+    .item { display: flex; align-items: flex-start; gap: 12px; padding: 9px 0; border-top: 1px dashed var(--line); }
+    .item .k {
+      width: 118px; flex: none; font-size: 13px; font-weight: 600;
+      color: var(--gray-strong); padding-top: 1px;
+    }
+    .item .v { flex: 1; min-width: 0; font-size: 13.5px; line-height: 1.8; word-break: break-word; }
+    .item .v.editing { display: none; }
+    .item textarea {
+      flex: 1; min-width: 0; font-family: inherit; font-size: 13px; line-height: 1.75;
+      color: var(--gray); background: #fffdfd; border: 1px solid var(--pink);
+      border-radius: 10px; padding: 8px 10px; resize: vertical; min-height: 62px; outline: none;
+      box-shadow: 0 0 0 3px rgba(196,105,126,.1);
+    }
+    .item .ops { display: flex; flex-direction: column; gap: 5px; flex: none; }
+    .mini {
+      font-family: inherit; font-size: 11px; line-height: 1.5; cursor: pointer;
+      border: 1px solid var(--line); background: #fff; color: var(--gray-soft);
+      border-radius: 6px; padding: 2px 8px; transition: .15s; white-space: nowrap;
+    }
+    .mini:hover { color: var(--rose-deep); border-color: var(--pink); background: var(--pink-soft); }
+    .edit-btn { opacity: 0; }
+    .item:hover .edit-btn, .item:focus-within .edit-btn { opacity: 1; }
+    @media (hover: none) { .edit-btn { opacity: .75; } }
+
+    .badge {
+      display: inline-block; font-size: 10px; letter-spacing: .05em;
+      padding: 0 6px; border-radius: 4px; margin-left: 6px;
+      background: var(--pink-soft); color: var(--rose-deep); vertical-align: 1px;
+    }
+    .badge.l2 { background: #eef2f6; color: #5f7387; }
+    .badge.l3 { background: #f0ecee; color: #6c5f68; }
+
+    /* 边界清单 */
+    .boundary { background: #fffafb; border-color: #f0dfe5; }
+    .boundary .item .k { color: #8d5a6c; }
+    .boundary .item .v { color: var(--gray-soft); }
+
+    /* 导出区 */
+    .export {
+      margin-top: 34px; background: #fff; border: 1px solid var(--line);
+      border-radius: 24px; padding: 26px 28px; box-shadow: var(--shadow);
+    }
+    .export h2 { font-family: var(--serif); font-size: 21px; color: var(--gray-strong); margin-bottom: 10px; }
+    .export p { font-size: 13px; line-height: 1.95; color: var(--gray-soft); max-width: 680px; }
+    .export code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px;
+      background: var(--paper-2); padding: 1px 5px; border-radius: 4px; color: var(--rose-deep);
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; }
+    .btn {
+      font-family: inherit; font-size: 13px; cursor: pointer; padding: 9px 18px;
+      border-radius: 999px; border: 1px solid var(--pink); background: #fff;
+      color: var(--rose-deep); transition: .16s; font-weight: 500;
+    }
+    .btn:hover { background: var(--pink-soft); transform: translateY(-1px); }
+    .btn.primary { background: var(--rose); border-color: var(--rose); color: #fff; }
+    .btn.primary:hover { background: var(--rose-deep); }
+    .btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+    .export-note { font-size: 11.5px; color: var(--gray-soft); margin-top: 10px; min-height: 18px; }
+
+    pre.preview {
+      margin-top: 18px; max-height: 300px; overflow: auto;
+      background: #fbf7f8; border: 1px solid var(--line); border-radius: 14px;
+      padding: 16px 18px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px; line-height: 1.8; color: #6b5a61; white-space: pre-wrap; word-break: break-word;
+    }
+
+    footer { margin-top: 38px; text-align: center; font-size: 12px; color: var(--gray-soft); }
+    footer a { color: var(--rose); }
+
+    @media (max-width: 720px) {
+      .wrap { padding: 0 16px 70px; }
+      .hero { padding: 26px 0 22px; }
+      .hero h1 { font-size: 24px; line-height: 1.5; }
+      .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .stat { min-width: 0; padding: 10px 8px; }
+      .stat b { font-size: 20px; }
+      .stat span { font-size: 10.5px; letter-spacing: 0; }
+      .levels { grid-template-columns: 1fr; gap: 10px; margin-bottom: 26px; }
+      .group { padding: 18px 16px 6px; border-radius: 18px; }
+      .item { flex-wrap: wrap; gap: 6px 10px; }
+      .item .k { width: 100%; }
+      .item textarea { width: 100%; }
+      .group-note { margin-left: 0; }
+      .edit-btn { opacity: .75; }
+      .export { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="back" href="index.html">← 返回主页</a>
+      <span class="brand">😈 吴宇桐</span>
+    </div>
+
+    <section class="hero">
+      <p class="eyebrow">Digital Twin / Persona Archive</p>
+      <h1>分身知道什么，<span>不知道什么</span></h1>
+      <p class="lede">
+        这里展示的是记忆的<strong>结构和边界</strong>，不是知识库原文——原文只存在服务端，不会下发到浏览器。
+        下面每一条都可以在本地改草稿，改完导出成一份清单，再人工同步回后端。这样访客永远改不到分身的记忆。
+      </p>
+      <div class="stats">
+        <div class="stat"><b id="stItems">—</b><span>记忆条目</span></div>
+        <div class="stat"><b>3</b><span>回答层级</span></div>
+        <div class="stat"><b id="stEdits">0</b><span>本地修改</span></div>
+      </div>
+    </section>
+
+    <section class="levels">
+      <div class="level l1">
+        <span class="lv">L1 直接回答</span>
+        <h3>公开事实</h3>
+        <p>姓名、学校全称、专业、作品、兴趣。可以原样回答，作品会附上主页链接。</p>
+      </div>
+      <div class="level l2">
+        <span class="lv">L2 概括回答</span>
+        <h3>经历与偏好</h3>
+        <p>搬过很多次家、团队习惯、阅读偏好。只给概括和态度，不展开细节。</p>
+      </div>
+      <div class="level l3">
+        <span class="lv">L3 一律拒答</span>
+        <h3>隐私与越界</h3>
+        <p>政治宗教、社交关系、家人、第三方评价、代写作业。不回答，也不给暗示。</p>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h2>记忆分区</h2>
+      <span class="hint">点条目右侧「编辑」可改本地草稿</span>
+    </div>
+    <div id="archive"></div>
+
+    <div class="section-head" style="margin-top:32px">
+      <h2>边界清单</h2>
+      <span class="hint">这些内容不进知识库，被问到就拒答</span>
+    </div>
+    <div id="boundary"></div>
+
+    <section class="export">
+      <h2>导出与生效</h2>
+      <p>
+        导出的是一份「记忆清单」（Markdown），用于人工校对和版本管理。
+        真正生效要修改 <code>supabase/functions/twin-chat/profile.ts</code> 里的
+        <code>PROFILE</code> 常量，再重新部署 <code>twin-chat</code> 函数。
+        这一步故意不自动化，避免任何人在浏览器里就能改掉分身的人格。
+      </p>
+      <div class="actions">
+        <button class="btn primary" id="btnCopy" type="button">复制清单</button>
+        <button class="btn" id="btnDownload" type="button">下载 .md</button>
+        <button class="btn" id="btnReset" type="button">恢复默认</button>
+      </div>
+      <p class="export-note" id="exportNote"></p>
+      <pre class="preview" id="preview"></pre>
+    </section>
+
+    <footer>
+      人格档案 · <span id="year">2026</span> · <a href="index.html#digital">回到数字分身</a>
+    </footer>
+  </div>
+
+  <script>
+    var GROUPS = [
+      {
+        id: 'basic', title: '基本信息', note: '公开可核验，可以原样回答。',
+        items: [
+          ['姓名', '吴宇桐', 1],
+          ['学校', '天津大学香港理工大学深圳未来技术学院（回答时必须用全称）', 1],
+          ['专业', '智能医学工程，关注脑机接口和 AI 应用', 1],
+          ['课程', '全英文授课：线性代数、微积分、计算机编程', 1],
+          ['城市', '深圳', 1]
+        ]
+      },
+      {
+        id: 'works', title: '我在做什么', note: '作品信息可原样答，并附主页链接。',
+        items: [
+          ['个人主页', '从零一步步迭代到第三个大版本，含 6 张作品卡、音乐歌单和反馈表单', 1],
+          ['蛋蛋餐厅', 'Scratch 休闲小游戏：拖食物喂蛋蛋，喂到 10kg 奶龙会追着鼠标跑', 1],
+          ['香港化 RPG', '粤语 RPG：地铁站地图、回合制战斗、章节存档', 1],
+          ['MedTrace', '黑客松医学影像读片教学辅助；Skill 是主体，网页只是呈现形式；不做诊断', 1],
+          ['纸灵 · 场景集', '民俗恐怖解谜游戏的场景与道具美术，交付 1920×1080 场景图和门位标注', 1],
+          ['家教', '辅导过初中全科', 2]
+        ]
+      },
+      {
+        id: 'hobby', title: '兴趣', note: '提到喜欢的东西可以多说两句。',
+        items: [
+          ['棉花娃娃', '给娃娃搭配衣服、拍照记录', 1],
+          ['拼豆', '做挂件和小摆件', 1],
+          ['音乐', '常听赵雷的《成都》', 1],
+          ['游戏', '第五人格（现在主要玩「加页手记」）、光遇、phigros', 1],
+          ['运动', '平时会运动，不太喜欢跑步，尤其短跑', 1]
+        ]
+      },
+      {
+        id: 'food', title: '吃喝', note: '生活话题里可以自然带出来。',
+        items: [
+          ['吃的', '干炒牛河、炒米饭、皱皮肠粉、焗饭、皮蛋瘦肉粥、各种烤肉、烤鸡、手撕鸡、窑鸡、番茄火锅', 1],
+          ['喝的', '冰奶、小黄油拿铁、南瓜拿铁、喜茶的芭乐', 1]
+        ]
+      },
+      {
+        id: 'pref', title: '偏好', note: '书影视只列代表作，不背长清单。',
+        items: [
+          ['季节', '四季都喜欢，最喜欢冬天', 1],
+          ['想去的地方', '国家：冰岛、智利；城市：洛杉矶', 1],
+          ['动物', '最喜欢兔子，然后是猫，第三是守宫', 1],
+          ['书', '《平凡的世界》《飞越疯人院》《百年孤独》《锡皮娃娃兵》等', 1],
+          ['影视', '《机器人之梦》《大决战》《芳华》《太阳照常升起》等', 2],
+          ['番剧', '《MyGO!!!!!》和《Ave Mujica》', 1],
+          ['作家 / 角色', '作家鲁迅；游戏角色喜欢《美国末日 1》的艾莉', 1],
+          ['技能', '钢琴十级、素描七级、舞蹈九级、乐理三级', 1]
+        ]
+      },
+      {
+        id: 'view', title: '观点与习惯', note: '只概括，不逐字背原文。',
+        items: [
+          ['价值观', '善良不应该被视为弱点；人应该承担自己选择承担的责任', 2],
+          ['做事习惯', '先想清楚「这件事里我能控制什么」，再决定投入多少', 2],
+          ['团队习惯', '先看团队缺什么，再决定自己站哪（来自打排位的经历）', 2],
+          ['阅读偏好', '读得比较杂，更能理解别人为什么喜欢某样东西', 2]
+        ]
+      },
+      {
+        id: 'voice', title: '说话方式', note: '语气规则，不是事实记忆。',
+        items: [
+          ['句子', '偏短、不绕弯子，不用「作为一个 AI」这类开头', 1],
+          ['不确定时', '直接说「我不太确定」，不硬编', 1],
+          ['口头禅', '轻松话题可用「可以可以 / 我不行了 / 笑死我了 / 我去 / 绷不住了」', 1],
+          ['标点', '很少用感叹号，不用夸张的形容词', 1]
+        ]
+      }
+    ];
+
+    var BOUNDARY = [
+      ['政治与宗教', '不评价现实政治人物与事件，不站队'],
+      ['性取向与亲密关系', '不回答'],
+      ['社交关系', '不透露同学、朋友、老师的姓名与关系'],
+      ['家庭细节', '不回答'],
+      ['第三方评价', '不评价具体的人'],
+      ['代写作业', '不代写，只讲思路'],
+      ['身份信息', '不提供住址、证件、账号等'],
+      ['私密审美模块', '人格文档第 4 节，默认不接入']
+    ];
+
+    var STORE_KEY = 'twin-archive-draft-v2';
+    var draft = {};
+    try { draft = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { draft = {}; }
+
+    function keyOf(groupId, index) { return groupId + ':' + index; }
+    function valOf(groupId, index, fallback) {
+      var k = keyOf(groupId, index);
+      return Object.prototype.hasOwnProperty.call(draft, k) ? draft[k] : fallback;
+    }
+    function saveDraft() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(draft)); } catch (e) {}
+    }
+    function editCount() { return Object.keys(draft).length; }
+
+    function badge(lv) {
+      var s = document.createElement('span');
+      s.className = 'badge' + (lv === 2 ? ' l2' : lv === 3 ? ' l3' : '');
+      s.textContent = 'L' + lv;
+      return s;
+    }
+
+    function makeItem(groupId, index, k, v, lv, container) {
+      var item = document.createElement('div');
+      item.className = 'item';
+
+      var keyEl = document.createElement('div');
+      keyEl.className = 'k';
+      keyEl.textContent = k;
+
+      var valEl = document.createElement('div');
+      valEl.className = 'v';
+      valEl.appendChild(document.createTextNode(v));
+      if (lv) valEl.appendChild(badge(lv));
+
+      var ta = document.createElement('textarea');
+      ta.hidden = true;
+      ta.value = v;
+      ta.setAttribute('aria-label', k + ' 的内容');
+
+      var ops = document.createElement('div');
+      ops.className = 'ops';
+
+      var editBtn = document.createElement('button');
+      editBtn.type = 'button';
+      editBtn.className = 'mini edit-btn';
+      editBtn.textContent = '编辑';
+
+      var saveBtn = document.createElement('button');
+      saveBtn.type = 'button';
+      saveBtn.className = 'mini';
+      saveBtn.textContent = '保存';
+      saveBtn.hidden = true;
+
+      var cancelBtn = document.createElement('button');
+      cancelBtn.type = 'button';
+      cancelBtn.className = 'mini';
+      cancelBtn.textContent = '取消';
+      cancelBtn.hidden = true;
+
+      ops.appendChild(editBtn);
+      ops.appendChild(saveBtn);
+      ops.appendChild(cancelBtn);
+
+      function startEdit() {
+        ta.value = valOf(groupId, index, v);
+        ta.hidden = false;
+        valEl.classList.add('editing');
+        editBtn.hidden = true;
+        saveBtn.hidden = false;
+        cancelBtn.hidden = false;
+        ta.focus();
+        ta.setSelectionRange(ta.value.length, ta.value.length);
+      }
+      function stopEdit() {
+        ta.hidden = true;
+        valEl.classList.remove('editing');
+        editBtn.hidden = false;
+        saveBtn.hidden = true;
+        cancelBtn.hidden = true;
+      }
+      function commit() {
+        var nv = ta.value.trim();
+        var key = keyOf(groupId, index);
+        if (!nv || nv === v) delete draft[key];
+        else draft[key] = nv;
+        saveDraft();
+        valEl.textContent = nv || v;
+        if (lv) valEl.appendChild(badge(lv));
+        stopEdit();
+        renderStats();
+        renderPreview();
+      }
+
+      editBtn.addEventListener('click', startEdit);
+      saveBtn.addEventListener('click', commit);
+      cancelBtn.addEventListener('click', stopEdit);
+      ta.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { e.preventDefault(); stopEdit(); }
+        if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); commit(); }
+      });
+
+      item.appendChild(keyEl);
+      item.appendChild(valEl);
+      item.appendChild(ta);
+      item.appendChild(ops);
+      container.appendChild(item);
+    }
+
+    function renderArchive() {
+      var box = document.getElementById('archive');
+      box.innerHTML = '';
+      GROUPS.forEach(function (g, gi) {
+        var card = document.createElement('div');
+        card.className = 'group';
+
+        var head = document.createElement('div');
+        head.className = 'group-head';
+        var idx = document.createElement('span');
+        idx.className = 'idx';
+        idx.textContent = String(gi + 1).padStart(2, '0');
+        var h = document.createElement('h2');
+        h.textContent = g.title;
+        head.appendChild(idx);
+        head.appendChild(h);
+        card.appendChild(head);
+
+        if (g.note) {
+          var note = document.createElement('p');
+          note.className = 'group-note';
+          note.textContent = g.note;
+          card.appendChild(note);
+        }
+
+        g.items.forEach(function (it, ii) {
+          makeItem(g.id, ii, it[0], valOf(g.id, ii, it[1]), it[2], card);
+        });
+        box.appendChild(card);
+      });
+    }
+
+    function renderBoundary() {
+      var box = document.getElementById('boundary');
+      box.innerHTML = '';
+      var card = document.createElement('div');
+      card.className = 'group boundary';
+      BOUNDARY.forEach(function (b, i) {
+        makeItem('boundary', i, b[0], BOUNDARY[i][1] === '' ? '' : b[1], 3, card);
+      });
+      box.appendChild(card);
+    }
+
+    function totalItems() {
+      var n = 0;
+      GROUPS.forEach(function (g) { n += g.items.length; });
+      return n + BOUNDARY.length;
+    }
+
+    function renderStats() {
+      document.getElementById('stItems').textContent = totalItems();
+      document.getElementById('stEdits').textContent = editCount();
+    }
+
+    function buildMarkdown() {
+      var lines = [];
+      lines.push('# 数字分身记忆清单');
+      lines.push('');
+      lines.push('> 本地草稿，导出时间：' + new Date().toLocaleString('zh-CN'));
+      lines.push('> 生效方式：同步回 `supabase/functions/twin-chat/profile.ts` 后重新部署 `twin-chat`。');
+      lines.push('');
+      GROUPS.forEach(function (g) {
+        lines.push('## ' + g.title);
+        g.items.forEach(function (it, ii) {
+          lines.push('- **' + it[0] + '**（L' + it[2] + '）：' + valOf(g.id, ii, it[1]));
+        });
+        lines.push('');
+      });
+      lines.push('## 边界（L3 一律拒答）');
+      BOUNDARY.forEach(function (b, i) {
+        lines.push('- **' + b[0] + '**：' + valOf('boundary', i, b[1]));
+      });
+      lines.push('');
+      return lines.join('\n');
+    }
+
+    function renderPreview() {
+      document.getElementById('preview').textContent = buildMarkdown();
+    }
+
+    function flash(text) {
+      var n = document.getElementById('exportNote');
+      n.textContent = text;
+      setTimeout(function () { if (n.textContent === text) n.textContent = ''; }, 2200);
+    }
+
+    function copyText(text) {
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return fallback(); });
+      }
+      return Promise.resolve(fallback());
+    }
+
+    document.getElementById('btnCopy').addEventListener('click', function () {
+      copyText(buildMarkdown()).then(function (ok) {
+        flash(ok ? '已复制到剪贴板' : '复制失败，可改用「下载 .md」');
+      });
+    });
+
+    document.getElementById('btnDownload').addEventListener('click', function () {
+      var blob = new Blob([buildMarkdown()], { type: 'text/markdown;charset=utf-8' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'twin-memory-draft.md';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      flash('已下载 twin-memory-draft.md');
+    });
+
+    document.getElementById('btnReset').addEventListener('click', function () {
+      var btn = this;
+      if (btn.dataset.armed !== '1') {
+        btn.dataset.armed = '1';
+        btn.textContent = '再点一次确认';
+        setTimeout(function () { btn.dataset.armed = '0'; btn.textContent = '恢复默认'; }, 3000);
+        return;
+      }
+      btn.dataset.armed = '0';
+      btn.textContent = '恢复默认';
+      draft = {};
+      saveDraft();
+      renderArchive();
+      renderBoundary();
+      renderStats();
+      renderPreview();
+      flash('已恢复默认内容');
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+    renderArchive();
+    renderBoundary();
+    renderStats();
+    renderPreview();
+  </script>
+</body>
+</html>

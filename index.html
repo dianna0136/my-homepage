@@ -381,6 +381,8 @@
     }
     .dm-unread { width: 8px; height: 8px; border-radius: 50%; background: var(--rose); flex: none; }
     .dm-foot { padding: 2px 18px 8px; font-size: 12px; color: var(--gray-soft); text-align: center; }
+    .dm-foot-link { color: var(--rose); border-bottom: 1px dashed var(--pink); }
+    .dm-foot-link:hover { color: var(--rose-deep); border-bottom-style: solid; }
 
     /* ---------- 像素风聊天室 (V3.5.0) ---------- */
     body.cr-lock { overflow: hidden; }
@@ -601,6 +603,28 @@
     .cr-log .twin-fb .fb-why button { filter: none; opacity: 1; }
     .cr-log .twin-fb .fb-done { color: #9a6b7d; }
     .cr-log .twin-fb .fb-err { color: #b83a63; }
+
+    /* V4.0.0 回答操作：复制 / 重新生成 */
+    .cr-log .twin-ops {
+      display: flex; align-items: center; gap: 6px; margin: 4px 2px 0;
+    }
+    .cr-log .twin-ops button {
+      border: 1px solid #e8b9cc; background: #fff; border-radius: 2px;
+      padding: 1px 7px; font-family: inherit; font-size: 11px; line-height: 1.7;
+      color: #a86b82; cursor: pointer; transition: .12s ease;
+    }
+    .cr-log .twin-ops button:hover { border-color: #d4547f; background: #fff4f8; color: #a8325c; }
+    .cr-log .twin-ops button:disabled { opacity: .45; cursor: not-allowed; }
+    .cr-log .twin-ops .ops-note { font-size: 10.5px; color: #b07c90; }
+    .cr-log .twin-msg.stopped .bubble { border-style: dashed; }
+    .cr-log .twin-msg.stopped .bubble::after {
+      content: ' · 已停止'; font-size: 11px; color: #b07c90; white-space: nowrap;
+    }
+    body.lang-en .cr-log .twin-msg.stopped .bubble::after { content: ' · stopped'; }
+
+    /* 发送键在生成中变成停止键 */
+    .cr-send.stop { color: #b83a63; font-size: 12px; }
+    .cr-send.stop:hover { transform: none; }
     .cr-btn svg { width: 17px; height: 17px; display: block; margin: 0 auto; }
 
     /* 字体设置面板 */
@@ -1553,7 +1577,7 @@
           </span>
           <span class="dm-unread" aria-hidden="true"></span>
         </button>
-        <div class="dm-foot" data-zh="已接入真实语言模型 · 点这一条进入聊天室" data-en="Powered by a real language model · Tap the thread to enter">已接入真实语言模型 · 点这一条进入聊天室</div>
+        <div class="dm-foot"><span data-zh="已接入真实语言模型 · 点这一条进入聊天室" data-en="Powered by a real language model · Tap the thread to enter">已接入真实语言模型 · 点这一条进入聊天室</span> · <a class="dm-foot-link" href="twin-profile.html" data-zh="看看人格档案" data-en="Persona archive">看看人格档案</a></div>
       </div>
     </section>
 
@@ -2224,6 +2248,7 @@
               <p data-zh="我是吴宇桐的数字分身：用她公开过的资料和说话习惯设定，接 DeepSeek 实时生成回答，图片会交给视觉模型看。" data-en="I'm Yutong's digital twin. I answer in real time through DeepSeek using only the details she has shared publicly. Photos are read by a vision model.">我是吴宇桐的数字分身：用她公开过的资料和说话习惯设定，接 DeepSeek 实时生成回答，图片会交给视觉模型看。</p>
               <p data-zh="可以问我专业课程、做过的项目、棉花娃娃和拼豆、联系方式，也能发照片让我描述。涉及隐私、政治宗教、对别人的评价，我会直接说不方便聊。" data-en="Ask me about courses, projects, cotton dolls, perler beads, or how to reach her. I can also describe a photo you send. Private topics, politics, religion, and opinions about other people are off-limits.">可以问我专业课程、做过的项目、棉花娃娃和拼豆、联系方式，也能发照片让我描述。涉及隐私、政治宗教、对别人的评价，我会直接说不方便聊。</p>
               <p data-zh="回答由模型生成，可能有偏差。重要的事情请以本人回复为准。" data-en="Answers are model-generated and may be off. For anything important, please confirm with Yutong herself.">回答由模型生成，可能有偏差。重要的事情请以本人回复为准。</p>
+              <p data-zh="想知道我记住了什么、什么故意不接入？可以看<a href=&quot;twin-profile.html&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>人格档案</a>。" data-en="Want to see what I remember and what I deliberately leave out? Open the <a href=&quot;twin-profile.html&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>persona archive</a>.">想知道我记住了什么、什么故意不接入？可以看<a href="twin-profile.html" target="_blank" rel="noopener">人格档案</a>。</p>
             </section>
             <section class="cr-help-sec">
               <h3 class="cr-help-h"><i aria-hidden="true"></i><span data-zh="界面按键" data-en="What each control does">界面按键</span></h3>
@@ -2238,9 +2263,11 @@
                 <li><b>Esc</b><span data-zh="关闭聊天室；点窗口外的毛玻璃区域也可以。" data-en="Close the chatroom. Clicking the frosted glass outside also works.">关闭聊天室；点窗口外的毛玻璃区域也可以。</span></li>
                 <li><b>🗑</b><span data-zh="清空当前对话（点两次确认）。最近的对话会自动保存在这台设备上。" data-en="Clear this conversation (tap twice to confirm). Recent chats are saved on this device.">清空当前对话（点两次确认）。最近的对话会自动保存在这台设备上。</span></li>
                 <li><b>👍 👎</b><span data-zh="给刚才那一条回答反馈；点 👎 可以补一句原因。" data-en="Rate the reply above; after 👎 you can add a short reason.">给刚才那一条回答反馈；点 👎 可以补一句原因。</span></li>
+                <li><b>⏹</b><span data-zh="生成中再点一次发送键，可以停止生成；已经出来的部分会保留。" data-en="While generating, tap send again to stop. The text so far is kept.">生成中再点一次发送键，可以停止生成；已经出来的部分会保留。</span></li>
+                <li><b>⧉ / ↻</b><span data-zh="每条回答下面可以复制；最新一条还能重新生成。" data-en="Copy any reply; the latest one can also be regenerated.">每条回答下面可以复制；最新一条还能重新生成。</span></li>
               </ul>
             </section>
-            <p class="cr-help-foot" data-zh="像素风界面 · V3.5.0" data-en="Pixel UI · V3.5.0">像素风界面 · V3.5.0</p>
+            <p class="cr-help-foot" data-zh="像素风界面 · V4.0.0" data-en="Pixel UI · V4.0.0">像素风界面 · V4.0.0</p>
           </div>
         </div>
       </div>
@@ -2263,6 +2290,7 @@
       var history = [];
       var busy = false;
       var welcomeEl = null;
+      var currentCtrl = null;
 
       // ===== V3.9.0 会话记忆 / 作品链接 / 示例问题 =====
       var STORE_KEY = 'twin-chat-session-v1';
@@ -2305,8 +2333,82 @@
         return bubble;
       }
 
-      function setBusy(v) { busy = v; if (sendEl) sendEl.disabled = v; }
+      // V4.0.0：生成中发送键变成停止键，可中断流式请求
+      function setBusy(v) {
+        busy = v;
+        if (!sendEl) return;
+        sendEl.classList.toggle('stop', v);
+        sendEl.textContent = v ? '\u25A0' : '\u25B6';
+        var label = v ? pick('停止生成', 'Stop') : pick('发送', 'Send');
+        sendEl.setAttribute('aria-label', label);
+        sendEl.title = label;
+      }
+      function abortStream() {
+        if (!currentCtrl) return;
+        try { currentCtrl.abort(); } catch (e) {}
+      }
       function appendBot() { return addMsg('bot', ''); }
+
+      // V4.0.0：每条回答的复制 / 重新生成
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      function addOps(wrap, question, answer, isLast) {
+        if (!wrap || !answer || wrap.querySelector('.twin-ops')) return;
+        var ops = document.createElement('div');
+        ops.className = 'twin-ops';
+
+        var copy = document.createElement('button');
+        copy.type = 'button';
+        copy.className = 'ops-copy';
+        copy.textContent = pick('\u590d\u5236', 'Copy');
+        ops.appendChild(copy);
+
+        var regen = null;
+        if (isLast) {
+          regen = document.createElement('button');
+          regen.type = 'button';
+          regen.className = 'ops-regen';
+          regen.textContent = pick('\u91cd\u65b0\u751f\u6210', 'Regenerate');
+          ops.appendChild(regen);
+        }
+
+        var note = document.createElement('span');
+        note.className = 'ops-note';
+        ops.appendChild(note);
+        wrap.appendChild(ops);
+
+        copy.addEventListener('click', function () {
+          function done(ok) {
+            note.textContent = ok ? pick('\u5df2\u590d\u5236', 'Copied') : pick('\u590d\u5236\u5931\u8d25', 'Copy failed');
+            setTimeout(function () { note.textContent = ''; }, 1600);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(answer).then(function () { done(true); }, function () { done(fallbackCopy(answer)); });
+          } else {
+            done(fallbackCopy(answer));
+          }
+        });
+
+        if (regen) regen.addEventListener('click', function () {
+          if (busy) { showToast(pick('\u6b63\u5728\u751f\u6210\uff0c\u8bf7\u5148\u505c\u4e0b', 'Still generating, stop it first')); return; }
+          ask(question, { regen: true, wrap: wrap });
+        });
+      }
 
       function escHtml(str) {
         return String(str).replace(/[&<>"']/g, function (c) {
@@ -2428,6 +2530,17 @@
       }
 
       function refreshFeedbackLang() {
+        logEl.querySelectorAll('.twin-ops').forEach(function (ops) {
+          var c = ops.querySelector('.ops-copy');
+          if (c) c.textContent = pick('\u590d\u5236', 'Copy');
+          var r = ops.querySelector('.ops-regen');
+          if (r) r.textContent = pick('\u91cd\u65b0\u751f\u6210', 'Regenerate');
+        });
+        if (sendEl) {
+          var label = busy ? pick('\u505c\u6b62\u751f\u6210', 'Stop') : pick('\u53d1\u9001', 'Send');
+          sendEl.setAttribute('aria-label', label);
+          sendEl.title = label;
+        }
         logEl.querySelectorAll('.twin-fb').forEach(function (fb) {
           if (fb.querySelector('.fb-done') || fb.querySelector('.fb-err')) return;
           var note = fb.querySelector('.fb-note');
@@ -2470,6 +2583,7 @@
           } else {
             var b = addMsg('bot', m.content);
             renderRich(b, m.content);
+            addOps(b.parentNode, lastQ, m.content, idx === lastBot);
             if (idx === lastBot) addFeedback(b.parentNode, lastQ, m.content);
           }
         });
@@ -2534,8 +2648,29 @@
         return out;
       }
 
-      async function ask(text) {
-        if (busy) return;
+      function finishAnswer(wrapEl, botBubble, question, answer, baseHistory, partial) {
+        // 只有最新一条回答保留"重新生成"
+        logEl.querySelectorAll('.twin-ops .ops-regen').forEach(function (b) { b.remove(); });
+        history = baseHistory.slice();
+        history.push({ role: 'user', content: question });
+        history.push({ role: 'assistant', content: answer });
+        if (history.length > 12) history = history.slice(-12);
+        wrapEl.classList.remove('error', 'stopped');
+        botBubble.textContent = answer;
+        renderRich(botBubble, answer);
+        if (partial) wrapEl.classList.add('stopped');
+        addOps(wrapEl, question, answer, true);
+        addFeedback(wrapEl, question, answer);
+        saveSession();
+        scrollDown();
+      }
+
+      async function ask(text, opts) {
+        opts = opts || {};
+        if (busy) {
+          showToast(pick('正在生成，请稍等', 'Still generating, please wait'));
+          return;
+        }
         text = (text || '').trim();
         if (!text) return;
         if (text.length > 300) {
@@ -2544,12 +2679,28 @@
           return;
         }
 
-        busy = true;
-        sendEl.disabled = true;
+        var regenWrap = opts.regen ? opts.wrap : null;
+        var baseHistory = history.slice();
+        if (regenWrap && baseHistory.length >= 2) baseHistory = baseHistory.slice(0, -2);
+
+        currentCtrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+        setBusy(true);
         inputEl.value = '';
 
-        addMsg('user', text);
-        var botBubble = addMsg('bot', '');
+        var wrapEl, botBubble;
+        if (regenWrap) {
+          wrapEl = regenWrap;
+          wrapEl.classList.remove('error', 'stopped');
+          var oldOps = wrapEl.querySelector('.twin-ops');
+          if (oldOps) oldOps.remove();
+          var oldFb = wrapEl.querySelector('.twin-fb');
+          if (oldFb) oldFb.remove();
+          botBubble = wrapEl.querySelector('.bubble');
+        } else {
+          addMsg('user', text);
+          botBubble = addMsg('bot', '');
+          wrapEl = botBubble.parentNode;
+        }
         botBubble.innerHTML = '<div class="twin-typing"><i></i><i></i><i></i></div>';
 
         var acc = '';
@@ -2563,7 +2714,8 @@
               'Authorization': 'Bearer ' + TWIN_KEY,
               'apikey': TWIN_KEY
             },
-            body: JSON.stringify({ message: text, history: history })
+            body: JSON.stringify({ message: text, history: baseHistory }),
+            signal: currentCtrl ? currentCtrl.signal : undefined
           });
 
           if (!res.ok) {
@@ -2598,25 +2750,31 @@
           if (!acc) {
             showError(botBubble, pick('没有收到回复，请再试一次。', 'No reply received. Please try again.'));
           } else {
-            history.push({ role: 'user', content: text });
-            history.push({ role: 'assistant', content: acc });
-            if (history.length > 12) history = history.slice(-12);
-            renderRich(botBubble, acc);
-            addFeedback(botBubble.parentNode, text, acc);
-            saveSession();
-            scrollDown();
+            finishAnswer(wrapEl, botBubble, text, acc, baseHistory, false);
           }
         } catch (e) {
-          showError(botBubble, pick('网络不太稳定，请稍后再试。', 'Network issue. Please try again.'));
+          var aborted = !!(currentCtrl && currentCtrl.signal && currentCtrl.signal.aborted) || (e && e.name === 'AbortError');
+          if (aborted) {
+            if (acc) {
+              finishAnswer(wrapEl, botBubble, text, acc, baseHistory, true);
+            } else {
+              wrapEl.classList.remove('stopped');
+              botBubble.textContent = pick('已停止生成。', 'Generation stopped.');
+            }
+            showToast(pick('已停止生成', 'Stopped'));
+          } else {
+            showError(botBubble, pick('网络不太稳定，请稍后再试。', 'Network issue. Please try again.'));
+          }
         } finally {
-          busy = false;
-          sendEl.disabled = false;
+          currentCtrl = null;
+          setBusy(false);
           inputEl.focus();
         }
       }
 
       formEl.addEventListener('submit', function (e) {
         e.preventDefault();
+        if (busy) { abortStream(); return; }
         ask(inputEl.value);
       });
 
