@@ -216,8 +216,9 @@
 
     /* ---------- Works ---------- */
     /* V3.6.0：项目卡增至 5 张（新增 MedTrace），桌面改 3 列弹性布局：第一行 3 张、第二行 2 张自动居中；820px 两列 / 620px 一列 */
-    .work-grid { display: flex; flex-wrap: wrap; justify-content: center; }
-    .work-grid .work-card { flex: 0 0 calc((100% - 44px) / 3); }
+    /* V3.7.1：6 张作品卡布局优化——加大行列间距（行 30px / 列 24px），卡片改纵向弹性排列，缩略图统一为相框式，按钮底部对齐，阴影调柔 */
+    .work-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px 24px; }
+    .work-grid .work-card { flex: 0 0 calc((100% - 48px) / 3); }
 
     /* ---------- V2.2.0 Claymorphism 黏土拟态卡片版：项目3+技能2 共5张卡片（参考 namethatui.com/styles/claymorphism）——26px 大圆角 + 三阴影配方（外投影浮起/上亮下暗内阴影）；暖色马卡龙独立配色（珊瑚粉/头像同款浅蓝/桃粉红/奶油杏/粉莓）；缩略图内凹白凹槽；珊瑚胶囊按钮悬停按扁；技能气泡白底立体（作用域收窄 .skill-card .chip）；「关于我」等其余板块与 V2.1.1 完全一致；data-zh 69 零改动 ---------- */
     /* V2.2.1：项目与作品「个人主页 V1」卡片（work-grid nth-child(1)）珊瑚粉 #ffb8a3 → 更浅 #ffd4c4，阴影同步调淡 rgba(205,150,130)；其余卡片与所有模块零改动；data-zh 69 零改动 */
@@ -241,31 +242,52 @@
                   inset 0 6px 12px rgba(255,255,255,.75);
     }
     /* 每张卡片独立马卡龙色（鲜艳和谐：同亮度同饱和度家族） */
-    .work-grid .work-card:nth-child(1) { background: #ffd4c4; box-shadow: 0 20px 36px rgba(205,150,130,.2), inset 0 -8px 14px rgba(205,150,130,.18), inset 0 6px 12px rgba(255,255,255,.75); }
-    .work-grid .work-card:nth-child(2) { background: #a9d6f2; box-shadow: 0 20px 36px rgba(100,150,185,.25), inset 0 -8px 14px rgba(100,150,185,.2), inset 0 6px 12px rgba(255,255,255,.8); }
-    .work-grid .work-card:nth-child(3) { background: #ff9fb2; box-shadow: 0 20px 36px rgba(205,95,125,.2), inset 0 -8px 14px rgba(205,95,125,.18), inset 0 6px 12px rgba(255,255,255,.75); }
+    /* V3.7.1：6 张卡外投影统一调柔（y 20→16、blur 36→32、alpha 降低），内阴影减薄，避免 6 张叠加显闷 */
+    .work-grid .work-card:nth-child(1) { background: #ffd4c4; box-shadow: 0 16px 32px rgba(205,150,130,.16), inset 0 -6px 12px rgba(205,150,130,.14), inset 0 5px 10px rgba(255,255,255,.82); }
+    .work-grid .work-card:nth-child(2) { background: #a9d6f2; box-shadow: 0 16px 32px rgba(100,150,185,.18), inset 0 -6px 12px rgba(100,150,185,.15), inset 0 5px 10px rgba(255,255,255,.86); }
+    .work-grid .work-card:nth-child(3) { background: #ff9fb2; box-shadow: 0 16px 32px rgba(205,95,125,.16), inset 0 -6px 12px rgba(205,95,125,.14), inset 0 5px 10px rgba(255,255,255,.8); }
     /* V3.3.0：第 4 张卡（香港化 RPG）淡紫配色，阴影随底色 */
-    .work-grid .work-card:nth-child(4) { background: #dcc9f0; box-shadow: 0 20px 36px rgba(150,110,180,.22), inset 0 -8px 14px rgba(150,110,180,.2), inset 0 6px 12px rgba(255,255,255,.78); }
+    .work-grid .work-card:nth-child(4) { background: #dcc9f0; box-shadow: 0 16px 32px rgba(150,110,180,.17), inset 0 -6px 12px rgba(150,110,180,.15), inset 0 5px 10px rgba(255,255,255,.84); }
     /* V3.6.0：第 5 张卡（MedTrace）薄荷绿配色，呼应医学影像界面，阴影随底色 */
-    .work-grid .work-card:nth-child(5) { background: #b9e3d8; box-shadow: 0 20px 36px rgba(95,160,145,.22), inset 0 -8px 14px rgba(95,160,145,.18), inset 0 6px 12px rgba(255,255,255,.78); }
+    .work-grid .work-card:nth-child(5) { background: #b9e3d8; box-shadow: 0 16px 32px rgba(95,160,145,.17), inset 0 -6px 12px rgba(95,160,145,.14), inset 0 5px 10px rgba(255,255,255,.84); }
+    /* V3.7.0：第 6 张卡（纸灵场景集）雾蓝配色，阴影随底色 */
+    .work-grid .work-card:nth-child(6) { background: #cddbe6; box-shadow: 0 16px 32px rgba(120,142,168,.17), inset 0 -6px 12px rgba(120,142,168,.14), inset 0 5px 10px rgba(255,255,255,.86); }
     .skill-grid .skill-card:nth-child(1) { background: #ffe1a8; box-shadow: 0 20px 36px rgba(205,155,70,.2), inset 0 -8px 14px rgba(205,155,70,.18), inset 0 6px 12px rgba(255,255,255,.75); }
     .skill-grid .skill-card:nth-child(2) { background: #ffb0c4; box-shadow: 0 20px 36px rgba(200,95,125,.2), inset 0 -8px 14px rgba(200,95,125,.18), inset 0 6px 12px rgba(255,255,255,.75); }
     .work-card:hover, .skill-card:hover { box-shadow: 0 24px 42px rgba(150,110,150,.24), inset 0 -8px 14px rgba(150,110,150,.18), inset 0 6px 12px rgba(255,255,255,.75); }
+    /* V3.7.1：作品卡悬停改轻微上浮 + 柔和投影 */
+    .work-grid .work-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 22px 40px rgba(150,120,140,.2), inset 0 -6px 12px rgba(150,120,140,.13), inset 0 5px 10px rgba(255,255,255,.85);
+    }
     /* 鲜艳底上文字加深保证对比度 */
     .work-card .card-desc, .skill-card .card-desc { color: #5f545c; }
-    /* 缩略图：内凹白色凹槽，凸显黏土膨胀 */
+    /* V3.7.1：卡片纵向弹性排列 + 相框式缩略图（统一 158px 白框，图片等比居中，按钮统一贴底） */
+    .work-grid .work-card {
+      display: flex; flex-direction: column;
+      min-height: 452px;
+      padding: 22px 22px 26px;
+      border-radius: 24px;
+    }
     .work-card .thumb {
-      background: rgba(255,255,255,.45);
-      box-shadow: inset 0 3px 8px rgba(160,110,140,.14);
+      width: 100%; height: 184px;
+      display: block; padding: 0; margin-bottom: 18px;
+      border-radius: 16px; overflow: hidden;
+      background: rgba(255,255,255,.55);
+      box-shadow: inset 0 2px 7px rgba(160,110,140,.11), 0 0 0 1px rgba(150,110,130,.07);
     }
-    /* V2.2.2：真实作品缩略图（sb3 角色造型图，透明底） */
     .work-card .thumb-img {
-      width: 76px; height: 76px; object-fit: contain;
-      display: block; margin: 0 auto;
+      display: block; width: 100%; height: 100%;
+      object-fit: cover;
     }
+    /* 透明底角色图（奶龙/库洛米）用 contain，避免裁头裁脚 */
+    .work-card .thumb-img.thumb-contain { object-fit: contain; padding: 14px; }
+    .work-card .card-title { font-size: 20px; line-height: 1.35; margin: 0 0 8px; }
+    .work-card .card-desc { font-size: 14px; line-height: 1.85; margin: 0; flex: 1 1 auto; }
     /* 珊瑚按钮（参考页按钮同款鲜艳色）+ 白字 */
     .work-card .work-link {
-      display: inline-block; margin-top: 14px; padding: 10px 20px;
+      display: inline-block; align-self: flex-start;
+      margin-top: 18px; padding: 9px 20px;
       border-radius: 999px; font-size: 14px; font-weight: 700;
       color: #ffffff; background: #ff8a70;
       box-shadow: 0 10px 18px rgba(210,110,80,.3),
@@ -708,11 +730,11 @@
       .hero h1 { font-size: 40px; }
       .nav a { display: none; }
       .about-grid, .skill-grid { grid-template-columns: 1fr; }
-      .work-grid .work-card { flex: 0 0 calc((100% - 22px) / 2); }
+      .work-grid .work-card { flex: 0 0 calc((100% - 24px) / 2); }
     }
     @media (max-width: 620px) {
       body::before, body::after { display: none; }
-      .work-grid .work-card { flex: 0 0 100%; }
+      .work-grid .work-card { flex: 0 0 100%; min-height: 0; }
       .hero h1 { font-size: 32px; }
       .cta { padding: 9px 15px; }
     }
@@ -1390,19 +1412,19 @@
       </div>
       <div class="grid work-grid">
         <div class="work-card">
-          <div class="thumb">📂</div>
+          <div class="thumb"><img class="thumb-img" src="homepage-thumb.png" alt="个人主页载入页"></div>
           <div class="card-title" data-zh="个人主页 V1" data-en="Personal Site V1">个人主页 V1</div>
           <p class="card-desc" data-zh="就是你现在看到的这个页面，作为课程的第一个版本。" data-en="That's the page you're viewing now, as the first version of the course.">就是你现在看到的这个页面，作为课程的第一个版本。</p>
           <a class="work-link" href="#top" data-zh="查看示例 →" data-en="View example →">查看示例 →</a>
         </div>
         <div class="work-card">
-          <div class="thumb"><img class="thumb-img" src="scratch-milkdragon.png" alt="milk dragon"></div>
+          <div class="thumb"><img class="thumb-img thumb-contain" src="scratch-milkdragon.png" alt="milk dragon"></div>
           <div class="card-title" data-zh="蛋蛋餐厅" data-en="Egg Restaurant">蛋蛋餐厅</div>
           <p class="card-desc" data-zh="用 Scratch 做的喂食小游戏：拖食物喂蛋蛋，喂饱后奶龙会追着鼠标跑 🍰🐉" data-en="A Scratch feeding game: drag food to feed the egg; once full, the milk dragon chases your cursor 🍰🐉">用 Scratch 做的喂食小游戏：拖食物喂蛋蛋，喂饱后奶龙会追着鼠标跑 🍰🐉</p>
           <a class="work-link" href="https://scratch.mit.edu/projects/1382097434" target="_blank" rel="noopener" data-zh="在线试玩 →" data-en="Play it online →">在线试玩 →</a>
         </div>
         <div class="work-card">
-          <div class="thumb"><img class="thumb-img" src="kuromi-thumb.png" alt="库洛米像素头像"></div>
+          <div class="thumb"><img class="thumb-img thumb-contain" src="kuromi-thumb.png" alt="库洛米像素头像"></div>
           <div class="card-title" data-zh="棉花娃娃 &amp; 拼豆" data-en="Cotton Dolls &amp; Perler Beads">棉花娃娃 &amp; 拼豆</div>
           <p class="card-desc" data-zh="点进去看可爱的大头照！" data-en="Tap to see cute close-up photos!">点进去看可爱的大头照！</p>
           <a class="work-link" href="gallery-crafts.html" target="_blank" rel="noopener" data-zh="查看作品 →" data-en="View gallery →">查看作品 →</a>
@@ -1420,6 +1442,13 @@
           <div class="card-title" data-zh="MedTrace" data-en="MedTrace">MedTrace</div>
           <p class="card-desc" data-zh="装进任意智能体工作区就能用的读片 Skill：读图分析、介绍病名、出题自测；另配一个网页外壳，把影像和文献并排摆出来 🩻" data-en="A reading Skill you can install in any agent workspace: image reading, topic lookup and quiz generation — plus a web shell that lays the image and the source side by side 🩻">装进任意智能体工作区就能用的读片 Skill：读图分析、介绍病名、出题自测；另配一个网页外壳，把影像和文献并排摆出来 🩻</p>
           <a class="work-link" href="medtrace.html" target="_blank" rel="noopener" data-zh="查看项目 →" data-en="View project →">查看项目 →</a>
+        </div>
+        <!-- V3.7.0：新增第 6 张真实作品卡「纸灵 · 场景集」，链接场景终稿合集页 zhiling-scenes.html（民俗恐怖解谜游戏的 28 张 1920×1080 场景资产 + 门位标注） -->
+        <div class="work-card">
+          <div class="thumb"><img class="thumb-img" src="zhiling-thumb.png?v=3" alt="纸灵场景：月夜天井"></div>
+          <div class="card-title" data-zh="纸灵 · 场景集" data-en="Paper Coffin · Scenes">纸灵 · 场景集</div>
+          <p class="card-desc" data-zh="给中式民俗恐怖 2.5D 游戏《纸灵》画的一整套场景资产（我负责美术：场景 + 道具）——28 张 1920×1080 背景、15 个区域 17 扇门，洞口数量和通路一一对应 🕯️" data-en="Scene art for Paper Coffin, a Chinese folk-horror 2.5D game with brain-computer interaction (I handled art: scenes and props) — 28 backgrounds at 1920×1080, 15 areas and 17 doors mapped one-to-one 🕯️">给中式民俗恐怖 2.5D 游戏《纸灵》画的一整套场景资产（我负责美术：场景 + 道具）——28 张 1920×1080 背景、15 个区域 17 扇门，洞口数量和通路一一对应 🕯️</p>
+          <a class="work-link" href="zhiling-scenes.html" target="_blank" rel="noopener" data-zh="查看场景集 →" data-en="View the scenes →">查看场景集 →</a>
         </div>
       </div>
       <div class="placeholder-note" data-zh="💡 卡片内容均来自真实作品；更多照片与在线链接会在后续版本补充，避免放置虚假信息。" data-en="💡 All cards show real work; more photos and online links will be added in later versions, so nothing shown here is false.">💡 卡片内容均来自真实作品；更多照片与在线链接会在后续版本补充，避免放置虚假信息。</div>
